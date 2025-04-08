@@ -13,14 +13,17 @@ public class WorldTileGenerator : MonoBehaviour
 
     public WorldTile prefabWorldTile;
 
-
+    public Texture2D[] possibleHeightMaps;
+    public Texture2D[] possibleRoads;
     public Texture2D heightMap;
     public Texture2D roadMap;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        heightMap = DuplicateTexture(heightMap);
+        Random.InitState(GameManager.Instance.currentSeed);
+        int targetheightMap = Random.Range(0, possibleHeightMaps.Length);
+        heightMap = DuplicateTexture(possibleHeightMaps[targetheightMap]);
         roadMap = DuplicateTexture(roadMap);
         transform.position = new Vector3(-(tileWidth * gridWith)/2f, 0f, -(tileWidth* gridWith)/ 2f);
         CompileTerrain();
