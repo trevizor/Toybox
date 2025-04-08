@@ -2,6 +2,7 @@ using Rewired;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerSphere : MonoBehaviour //test script for stuff
 {
@@ -29,6 +30,10 @@ public class PlayerSphere : MonoBehaviour //test script for stuff
         horizontal = player.GetAxis("Horizontal");
         if (player.GetButtonDown("Jump")) {
             if (isOnGround || wasOnGround) Jump();
+        }
+        if (player.GetButtonDown("MainMenu"))
+        {
+            SceneManager.LoadScene("MainMenu");
         }
     }
 

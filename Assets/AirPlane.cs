@@ -42,7 +42,7 @@ public class AirPlane : MonoBehaviour //test script for stuff
 
         if (player.GetButtonDown("MainMenu"))
         {
-            //SceneManager.LoadScene();
+            SceneManager.LoadScene("MainMenu");
         }
     }
 
