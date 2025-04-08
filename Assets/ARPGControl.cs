@@ -23,11 +23,13 @@ public class PlayerSphere : MonoBehaviour //test script for stuff
 
     float vertical = 0f;
     float horizontal = 0f;
+    bool isHoldingJump = false;
     // Update is called once per frame
     void Update()
     {
         vertical = player.GetAxis("Vertical");
         horizontal = player.GetAxis("Horizontal");
+        isHoldingJump = player.GetButton("Jump");
         if (player.GetButtonDown("Jump")) {
             if (isOnGround || wasOnGround) Jump();
         }
@@ -75,6 +77,19 @@ public class PlayerSphere : MonoBehaviour //test script for stuff
     }
 
 
+    public void LateUpdate()
+    {
+        lastSpeed = rBody.linearVelocity;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        rBody.linearVelocity = (lastSpeed + rBody.linearVelocity) / 2f;
+        lastSpeed = rBody.linearVelocity;
+    }
+
+    public Vector3 lastSpeed = Vector3.zero;
+
     private void FixedUpdate()
     {
         targetRotation = mainCamera.transform.forward * vertical + mainCamera.transform.right * horizontal;
@@ -83,25 +98,38 @@ public class PlayerSphere : MonoBehaviour //test script for stuff
         float changeRate = speedChange;
         
         isOnGround = GetGrounded();
-        Debug.Log(isOnGround);
+        
         if (targetRotation.magnitude > 0.1f)
         {
             targetSpeed = targetRotation.normalized * speed;
         }
         else
         {
+            if (!isOnGround) targetSpeed = rBody.linearVelocity;
             changeRate *= 0.75f;
         }
+        if (!isOnGround) changeRate *= 0.25f;
+
+
         targetSpeed.y = rBody.linearVelocity.y;
         targetSpeed = Vector3.MoveTowards(rBody.linearVelocity, targetSpeed, changeRate);
         rBody.linearVelocity = targetSpeed;
-        if (Mathf.Abs(rBody.linearVelocity.y) <= 0.1f)
+        float absYspeed = Mathf.Abs(rBody.linearVelocity.y);
+        float minYSpeedToFloat = 0.05f;
+        if (absYspeed <= minYSpeedToFloat)
         {
-            rBody.AddForce(Physics.gravity * -0.8f); //cancel part of gravity when slow
+            rBody.AddForce(Physics.gravity * -0.75f * (absYspeed / minYSpeedToFloat)); //cancel part of gravity when top of the arch
         } else
         {
-            if(rBody.linearVelocity.y > 0) rBody.AddForce(Physics.gravity * -0.2f); //cancel part of gravity when slow
+            if (rBody.linearVelocity.y > 0 && isHoldingJump && !isOnGround)
+            {
+                rBody.AddForce(Physics.gravity * -0.35f); //cancel part of gravity when holding jump button
+            } else
+            {
+                rBody.AddForce(Physics.gravity * 0.5f);
+            }
         }
+
         wasOnGround = isOnGround;
     }
 
