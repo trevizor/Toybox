@@ -65,7 +65,7 @@ namespace Honeti
             {
                 if (!_instance)
                 {
-                    _instance = FindObjectOfType<I18N>();
+                    _instance = FindFirstObjectByType<I18N>();
                     _instance.init();
                 }
                 return _instance;
