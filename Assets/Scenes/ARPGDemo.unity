@@ -283,13 +283,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 565968911}
+  - component: {fileID: 565968904}
   - component: {fileID: 565968910}
   - component: {fileID: 565968909}
   - component: {fileID: 565968908}
   - component: {fileID: 565968907}
   - component: {fileID: 565968906}
   - component: {fileID: 565968905}
-  - component: {fileID: 565968904}
   - component: {fileID: 565968912}
   m_Layer: 0
   m_Name: PlayerCube
@@ -314,9 +314,10 @@ MonoBehaviour:
   speed: 5
   speedChange: 0.7
   currentSpeed: 0
-  jumpSpeed: 7
+  jumpSpeed: 8
   isOnGround: 0
   wasOnGround: 0
+  lastSpeed: {x: 0, y: 0, z: 0}
 --- !u!54 &565968905
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -123,10 +123,10 @@ public class PlayerSphere : MonoBehaviour //test script for stuff
         {
             if (rBody.linearVelocity.y > 0 && isHoldingJump && !isOnGround)
             {
-                rBody.AddForce(Physics.gravity * -0.35f); //cancel part of gravity when holding jump button
+                rBody.AddForce(Physics.gravity * -0.25f); //cancel part of gravity when holding jump button
             } else
             {
-                rBody.AddForce(Physics.gravity * 0.5f);
+                rBody.AddForce(Physics.gravity * 0.6f);
             }
         }
 
