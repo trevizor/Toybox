@@ -15,14 +15,35 @@ public class WorldTileGenerator : MonoBehaviour
 
 
     public Texture2D heightMap;
+    public Texture2D roadMap;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        heightMap = DuplicateTexture(heightMap);
+        roadMap = DuplicateTexture(roadMap);
         transform.position = new Vector3(-(tileWidth * gridWith)/2f, 0f, -(tileWidth* gridWith)/ 2f);
+        CompileTerrain();
         Generate();
     }
 
+
+    void CompileTerrain()
+    {
+        Texture2D newTexture = heightMap;
+        Color[] texturePixels = newTexture.GetPixels();
+        Color[] roadPixel = roadMap.GetPixels();
+        for (int c = 0; c < texturePixels.Length; c++)
+        {
+            Color col = texturePixels[c];
+            Color roadCol = roadPixel[c];
+            if (col.grayscale > roadCol.grayscale) col = roadCol;
+            texturePixels[c] = col;
+        }
+        newTexture.SetPixels(texturePixels);
+        newTexture.Apply(true, false);
+        heightMap = newTexture;
+    }
 
     void Generate()
     {
@@ -50,7 +71,7 @@ public class WorldTileGenerator : MonoBehaviour
                 {
                     //this value should be combined by multiple terrain layers
                     int value = 0;
-                    if (y < heightMap.GetPixel(x, z).grayscale * 32) value = 1;
+                    if (y <= Mathf.FloorToInt(heightMap.GetPixel(x, z).grayscale * 32)) value = 1;
                     worldLayers[y][x, z] = value;
                 }
             }
@@ -68,6 +89,30 @@ public class WorldTileGenerator : MonoBehaviour
                 }
             }
         }
+    }
+
+    public Texture2D DuplicateTexture(Texture2D source)
+    {
+        RenderTexture renderTex = RenderTexture.GetTemporary(
+                    source.width,
+                    source.height,
+                    0,
+                    RenderTextureFormat.ARGB32,
+                    RenderTextureReadWrite.Default);
+
+        Graphics.Blit(source, renderTex);
+        RenderTexture previous = RenderTexture.active;
+        RenderTexture.active = renderTex;
+        Texture2D readableText = new Texture2D(source.width, source.height, TextureFormat.ARGB32, false);
+        readableText.ignoreMipmapLimit = source.ignoreMipmapLimit;
+        readableText.filterMode = source.filterMode;
+        readableText.wrapMode = source.wrapMode;
+        readableText.name = source.name;
+        readableText.ReadPixels(new Rect(0, 0, renderTex.width, renderTex.height), 0, 0);
+        readableText.Apply();
+        RenderTexture.active = previous;
+        RenderTexture.ReleaseTemporary(renderTex);
+        return readableText;
     }
 
 
