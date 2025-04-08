@@ -109,19 +109,21 @@ public class Globals : MonoBehaviour
 
     }
 
-    public static Texture2D RotateTexture(Texture2D originalTexture, bool clockwise, int amount)
+    public static Texture2D RotateTexture(Texture2D originalTexture, int amount)
     {
-        Texture2D newTexture = RotateTexture(originalTexture, clockwise);
+        Texture2D newTexture = RotateTexture(originalTexture, true);
         amount--;
         while (amount > 0)
         {
-            newTexture = RotateTexture(originalTexture, clockwise);
+            newTexture = RotateTexture(originalTexture, true);
+            amount--;
         }
         return newTexture;
     }
 
     public static Texture2D RotateTexture(Texture2D originalTexture, bool clockwise)
     {
+        Debug.Log("Rotated");
         Color32[] original = originalTexture.GetPixels32();
         Color32[] rotated = new Color32[original.Length];
         int w = originalTexture.width;

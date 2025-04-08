@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
             {
                 GameObject go = new GameObject("GameManager Instance");
                 mInstance = go.AddComponent<GameManager>();
-                mInstance.currentSeed = 0001;
+                mInstance.currentSeed = 0;
                 mInstance.Setup();
                 if (Application.isEditor)
                 {
@@ -66,8 +66,6 @@ public class GameManager : MonoBehaviour
         if (!HasInit)
         {
             HasInit = true;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
         }
         DontDestroyOnLoad(this);
         //isDebug = true;

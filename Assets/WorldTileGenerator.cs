@@ -18,16 +18,75 @@ public class WorldTileGenerator : MonoBehaviour
     public Texture2D heightMap;
     public Texture2D roadMap;
 
+    public bool[] hasExit;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        GameManager.Instance.currentSeed = Random.Range(0, 9999);
         Random.InitState(GameManager.Instance.currentSeed);
+        hasExit = new bool[8];
+        
+        //these values must come from the global map
+        hasExit[(int)Direction.N] = Random.Range(0f, 1f) > 0.5f;
+        hasExit[(int)Direction.E] = Random.Range(0f, 1f) > 0.5f;
+        hasExit[(int)Direction.S] = Random.Range(0f, 1f) > 0.5f;
+        hasExit[(int)Direction.W] = Random.Range(0f, 1f) > 0.5f;
         int targetheightMap = Random.Range(0, possibleHeightMaps.Length);
         heightMap = DuplicateTexture(possibleHeightMaps[targetheightMap]);
-        roadMap = DuplicateTexture(roadMap);
+        int rotateAmount = Random.Range(0, 4);
+        heightMap = Globals.RotateTexture(heightMap, rotateAmount);
+        heightMap = IncreaseTerrainHeight(heightMap);
+
+        if (hasExit[(int)Direction.N])
+        {
+            int targetRoad = Random.Range(0, possibleRoads.Length);
+            roadMap = DuplicateTexture(possibleRoads[targetRoad]);
+            CompileTerrain();
+        }
+        Debug.Log("end rotate");
+        if (hasExit[(int)Direction.E])
+        {
+            int targetRoad = Random.Range(0, possibleRoads.Length);
+            roadMap = DuplicateTexture(possibleRoads[targetRoad]);
+            roadMap = Globals.RotateTexture(roadMap, 1);
+            CompileTerrain();
+        }
+        Debug.Log("end rotate");
+        if (hasExit[(int)Direction.S])
+        {
+            int targetRoad = Random.Range(0, possibleRoads.Length);
+            roadMap = DuplicateTexture(possibleRoads[targetRoad]);
+            roadMap = Globals.RotateTexture(roadMap, 2);
+            CompileTerrain();
+        }
+        Debug.Log("end rotate");
+        if (hasExit[(int)Direction.W])
+        {
+            int targetRoad = Random.Range(0, possibleRoads.Length);
+            roadMap = DuplicateTexture(possibleRoads[targetRoad]);
+            roadMap = Globals.RotateTexture(roadMap, 3);
+            CompileTerrain();
+        }
+        Debug.Log("end rotate");
         transform.position = new Vector3(-(tileWidth * gridWith)/2f, 0f, -(tileWidth* gridWith)/ 2f);
-        CompileTerrain();
         Generate();
+    }
+
+    Texture2D IncreaseTerrainHeight(Texture2D target)
+    {
+        Texture2D newTexture = target;
+        Color[] texturePixels = newTexture.GetPixels();
+        Color amountToAdd = Color.white * (1f / gridHeight);
+        for (int c = 0; c < texturePixels.Length; c++)
+        {
+            Color col = texturePixels[c];
+            if (col.grayscale < amountToAdd.grayscale) col += amountToAdd;
+            texturePixels[c] = col;
+        }
+        newTexture.SetPixels(texturePixels);
+        newTexture.Apply(true, false);
+        return newTexture;
     }
 
 
