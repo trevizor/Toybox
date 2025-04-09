@@ -96,7 +96,6 @@ GameObject:
   m_Component:
   - component: {fileID: 924190284768349501}
   - component: {fileID: 7082443277207451927}
-  - component: {fileID: 5231022185664064317}
   m_Layer: 0
   m_Name: BasicTileModel
   m_TagString: Untagged
@@ -134,27 +133,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TileType: 0
---- !u!65 &5231022185664064317
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1982905354320205828}
-  m_Material: {fileID: 13400000, guid: f75deb20ace0f394ab47eb53b73f10c6, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2, y: 1, z: 2}
-  m_Center: {x: 0, y: 0.5, z: 0}
+  topFace: {fileID: 1618164984042490201}
+  sideFaces: {fileID: 7329380113463139749}
 --- !u!1 &6444719225411412677
 GameObject:
   m_ObjectHideFlags: 0
@@ -166,6 +146,7 @@ GameObject:
   - component: {fileID: 7008378001655297535}
   - component: {fileID: 4653411235169562368}
   - component: {fileID: 7329380113463139749}
+  - component: {fileID: 90342302010272534}
   m_Layer: 0
   m_Name: SideFaces
   m_TagString: Untagged
@@ -241,3 +222,25 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &90342302010272534
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6444719225411412677}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1620658161322561184, guid: 4432123f6a77f6e47ab6387f5cb63d1c, type: 3}
