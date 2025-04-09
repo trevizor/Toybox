@@ -35,7 +35,7 @@ public class PlayerSphere : MonoBehaviour //test script for stuff
         }
         if (player.GetButtonDown("MainMenu"))
         {
-            SceneManager.LoadScene("MainMenu");
+            SceneManager.LoadScene("ARPGDemo");
         }
     }
 

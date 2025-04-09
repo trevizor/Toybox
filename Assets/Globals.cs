@@ -61,6 +61,11 @@ public class Globals : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (Globals.Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
         SetupGlobals();
     }
 
@@ -111,19 +116,21 @@ public class Globals : MonoBehaviour
 
     public static Texture2D RotateTexture(Texture2D originalTexture, int amount)
     {
+        int amountRotated = 1;
         Texture2D newTexture = RotateTexture(originalTexture, true);
         amount--;
         while (amount > 0)
         {
-            newTexture = RotateTexture(originalTexture, true);
+            newTexture = RotateTexture(newTexture, true);
             amount--;
+            amountRotated++;
         }
+        Debug.Log("Rotated: " + amountRotated);
         return newTexture;
     }
 
     public static Texture2D RotateTexture(Texture2D originalTexture, bool clockwise)
     {
-        Debug.Log("Rotated");
         Color32[] original = originalTexture.GetPixels32();
         Color32[] rotated = new Color32[original.Length];
         int w = originalTexture.width;
@@ -143,7 +150,7 @@ public class Globals : MonoBehaviour
 
         Texture2D rotatedTexture = new Texture2D(h, w);
         rotatedTexture.SetPixels32(rotated);
-        rotatedTexture.Apply();
+        rotatedTexture.Apply(false, false);
         return rotatedTexture;
     }
 

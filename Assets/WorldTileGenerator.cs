@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class WorldTileGenerator : MonoBehaviour
@@ -14,7 +15,7 @@ public class WorldTileGenerator : MonoBehaviour
     public WorldTile prefabWorldTile;
 
     public Texture2D[] possibleHeightMaps;
-    public Texture2D[] possibleRoads;
+    public List<Texture2D> possibleRoads;
     public Texture2D heightMap;
     public Texture2D roadMap;
 
@@ -23,52 +24,79 @@ public class WorldTileGenerator : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GameManager.Instance.currentSeed = Random.Range(0, 9999);
-        Random.InitState(GameManager.Instance.currentSeed);
         hasExit = new bool[8];
         
-        //these values must come from the global map
-        hasExit[(int)Direction.N] = Random.Range(0f, 1f) > 0.5f;
-        hasExit[(int)Direction.E] = Random.Range(0f, 1f) > 0.5f;
-        hasExit[(int)Direction.S] = Random.Range(0f, 1f) > 0.5f;
-        hasExit[(int)Direction.W] = Random.Range(0f, 1f) > 0.5f;
+        if(GameManager.Instance.currentWorldStructures == null)
+        {
+            GameManager.Instance.currentSeed = Random.Range(0, 9999);
+            Random.InitState(GameManager.Instance.currentSeed);
+            //these values must come from the global map
+            hasExit[(int)Direction.N] = Random.Range(0f, 1f) > 0.5f;
+            hasExit[(int)Direction.E] = Random.Range(0f, 1f) > 0.5f;
+            hasExit[(int)Direction.S] = Random.Range(0f, 1f) > 0.5f;
+            hasExit[(int)Direction.W] = Random.Range(0f, 1f) > 0.5f;
+        } else
+        {
+            Debug.Log("Loading tile: " + GameManager.Instance.currentPlayerTilePosition);
+            hasExit[(int)Direction.N] = CheckNeightbor(Direction.N);
+            hasExit[(int)Direction.E] = CheckNeightbor(Direction.E);
+            hasExit[(int)Direction.S] = CheckNeightbor(Direction.S);
+            hasExit[(int)Direction.W] = CheckNeightbor(Direction.W);
+        }
+        
+
+
+
         int targetheightMap = Random.Range(0, possibleHeightMaps.Length);
         heightMap = Globals.DuplicateTexture(possibleHeightMaps[targetheightMap]);
         int rotateAmount = Random.Range(0, 4);
+        Debug.Log("rotate terrain");
         heightMap = Globals.RotateTexture(heightMap, rotateAmount);
         heightMap = IncreaseTerrainHeight(heightMap);
 
         if (hasExit[(int)Direction.N])
         {
-            int targetRoad = Random.Range(0, possibleRoads.Length);
+            Debug.Log("dont rotate " + Direction.N);
+            int targetRoad = Random.Range(0, possibleRoads.Count);
             roadMap = Globals.DuplicateTexture(possibleRoads[targetRoad]);
+            possibleRoads.RemoveAt(targetRoad);
             CompileTerrain();
+            Debug.Log("end rotate");
         }
-        Debug.Log("end rotate");
+        
         if (hasExit[(int)Direction.E])
         {
-            int targetRoad = Random.Range(0, possibleRoads.Length);
+            Debug.Log("rotate " + Direction.E);
+            int targetRoad = Random.Range(0, possibleRoads.Count);
             roadMap = Globals.DuplicateTexture(possibleRoads[targetRoad]);
+            possibleRoads.RemoveAt(targetRoad);
             roadMap = Globals.RotateTexture(roadMap, 1);
             CompileTerrain();
+            Debug.Log("end rotate");
         }
-        Debug.Log("end rotate");
+        
         if (hasExit[(int)Direction.S])
         {
-            int targetRoad = Random.Range(0, possibleRoads.Length);
+            Debug.Log("rotate " + Direction.S);
+            int targetRoad = Random.Range(0, possibleRoads.Count);
             roadMap = Globals.DuplicateTexture(possibleRoads[targetRoad]);
+            possibleRoads.RemoveAt(targetRoad);
             roadMap = Globals.RotateTexture(roadMap, 2);
             CompileTerrain();
+            Debug.Log("end rotate");
         }
-        Debug.Log("end rotate");
+        
         if (hasExit[(int)Direction.W])
         {
-            int targetRoad = Random.Range(0, possibleRoads.Length);
+            Debug.Log("rotate " + Direction.W);
+            int targetRoad = Random.Range(0, possibleRoads.Count);
             roadMap = Globals.DuplicateTexture(possibleRoads[targetRoad]);
+            possibleRoads.RemoveAt(targetRoad);
             roadMap = Globals.RotateTexture(roadMap, 3);
             CompileTerrain();
+            Debug.Log("end rotate");
         }
-        Debug.Log("end rotate");
+        
         transform.position = new Vector3(-(tileWidth * gridWith)/2f, 0f, -(tileWidth* gridWith)/ 2f);
         Generate();
     }
@@ -89,6 +117,36 @@ public class WorldTileGenerator : MonoBehaviour
         return newTexture;
     }
 
+
+    bool CheckNeightbor(Direction _dir)
+    {
+        Vector2Int dir = Globals.Instance.directions2D[(int)_dir];
+        int x = GameManager.Instance.currentPlayerTilePosition.x;
+        int y = GameManager.Instance.currentPlayerTilePosition.y;
+        int worldSize = 64;
+        Vector2Int targetDir = new Vector2Int(x + dir.x, y + dir.y);
+        Vector2Int originDir = targetDir;
+        targetDir.x = Mathf.Clamp(targetDir.x, 0, worldSize - 1);
+        targetDir.y = Mathf.Clamp(targetDir.y, 0, worldSize - 1);
+        bool hasExit = false;
+        if (originDir == targetDir)
+        {
+            WorldTileType targetCheckTile = GameManager.Instance.currentWorldStructures[targetDir.x, targetDir.y];
+            switch (targetCheckTile)
+            {
+                case WorldTileType.ROAD:
+                case WorldTileType.TOWN:
+                case WorldTileType.DUNGEON:
+                case WorldTileType.CROSSROADS:
+                    hasExit = true;
+                    break;
+                default:
+                    hasExit = false;
+                    break;
+            }
+        }
+        return hasExit;
+    }
 
     void CompileTerrain()
     {

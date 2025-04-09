@@ -29,15 +29,26 @@ public class WorldGenerator : MonoBehaviour
     public GameObject defaultTile;
     public GameObject defaultTown;
     public GameObject defaultRoad;
+    public GameObject wordMap;
 
     public Texture2D[] possibleIslandShapes;
     public Texture2D[] biomeShapes;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentWorldBiomes = new WorldBiomeType[64, 64];
         currentWorldStructures = new WorldTileType[64, 64];
-        Invoke(nameof(GenerateBiomes), 0.1f);
+        if(GameManager.Instance.currentWorldBiomes == null)
+        {
+            Invoke(nameof(GenerateBiomes), 0.1f);
+        } else
+        {
+            currentWorldBiomes = GameManager.Instance.currentWorldBiomes;
+            currentWorldStructures = GameManager.Instance.currentWorldStructures;
+            Invoke(nameof(DrawWorld), 0.05f);
+        }
+        
     }
 
 
@@ -131,6 +142,14 @@ public class WorldGenerator : MonoBehaviour
 
         CullRoads();
         DrawWorld();
+        UpdateGameManagerData();
+    }
+
+
+    void UpdateGameManagerData()
+    {
+        GameManager.Instance.currentWorldBiomes = currentWorldBiomes;
+        GameManager.Instance.currentWorldStructures = currentWorldStructures;
     }
 
     void CullRoads()
@@ -264,24 +283,35 @@ public class WorldGenerator : MonoBehaviour
 
     void DrawWorld()
     {
-        for (int x = 0; x < worldSize; x++)
+        if (wordMap)
         {
-            for (int y = 0; y < worldSize; y++)
+            
+            for (int x = 0; x < worldSize; x++)
             {
-                if (currentWorldBiomes[x, y] == WorldBiomeType.PLAINS && currentWorldStructures[x, y] != WorldTileType.ROAD) {
-                    GameObject go = Instantiate(defaultTile, transform);
-                    go.transform.localPosition = new Vector3(x*2f, 0f, y*2f);
-                };
-                if (currentWorldStructures[x,y] == WorldTileType.TOWN)
+                for (int y = 0; y < worldSize; y++)
                 {
-                    GameObject go = Instantiate(defaultTown, transform);
-                    go.transform.localPosition = new Vector3(x * 2f, 1f, y * 2f);
-                    go.transform.localScale = Vector3.one * 0.0005f;
-                }
-                if (currentWorldStructures[x, y] == WorldTileType.ROAD)
-                {
-                    GameObject go = Instantiate(defaultRoad, transform);
-                    go.transform.localPosition = new Vector3(x * 2f, 0f, y * 2f);
+                    GameObject go = null;
+                    if (currentWorldBiomes[x, y] == WorldBiomeType.PLAINS && currentWorldStructures[x, y] != WorldTileType.ROAD)
+                    {
+                        go = Instantiate(defaultTile, wordMap.transform);
+                        go.transform.localPosition = new Vector3(x * 2f, 0f, y * 2f);
+                    };
+                    if (currentWorldStructures[x, y] == WorldTileType.TOWN)
+                    {
+                        go = Instantiate(defaultTown, wordMap.transform);
+                        go.transform.localPosition = new Vector3(x * 2f, 1f, y * 2f);
+                        go.transform.localScale = Vector3.one * 0.0005f;
+                    }
+                    if (currentWorldStructures[x, y] == WorldTileType.ROAD)
+                    {
+                        go = Instantiate(defaultRoad, wordMap.transform);
+                        go.transform.localPosition = new Vector3(x * 2f, 0f, y * 2f);
+                    }
+                    if (go != null)
+                    {
+                        go.name = "TILE[" + x + "," + y + "]";
+                        go.AddComponent<WorldTileClickTeleport>();
+                    }
                 }
             }
         }

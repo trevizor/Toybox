@@ -33,6 +33,14 @@ public class GameManager : MonoBehaviour
     public bool isPaused = false;
     public int randomDialogTriggered = 0;
 
+
+    public WorldBiomeType[,] currentWorldBiomes;
+    public WorldTileType[,] currentWorldStructures;
+
+    public Vector2Int currentPlayerTilePosition = Vector2Int.zero;
+    public Direction playerLastTravelDirection = Direction.N;
+
+
     public static GameManager Instance
     {
         get
@@ -51,6 +59,22 @@ public class GameManager : MonoBehaviour
             }
             return mInstance;
         }
+    }
+
+    private void Start()
+    {
+        if (GameManager.Instance != this)
+        {
+            Destroy(this.gameObject);
+        }
+    }
+
+    public void LoadAreaMap(int x, int y, Direction origin)
+    {
+        currentPlayerTilePosition.x = x;
+        currentPlayerTilePosition.y = y;
+        playerLastTravelDirection = origin;
+        SceneManager.LoadScene("WorldChunk");
     }
 
     void Setup()
