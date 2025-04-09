@@ -37,13 +37,13 @@ public class WorldGenerator : MonoBehaviour
     {
         currentWorldBiomes = new WorldBiomeType[64, 64];
         currentWorldStructures = new WorldTileType[64, 64];
-
-        GenerateBiomes();
+        Invoke(nameof(GenerateBiomes), 0.1f);
     }
 
 
     void GenerateBiomes()
     {
+        Random.InitState(666777);
         Texture2D currentIslandShape = possibleIslandShapes[Random.Range(0, possibleIslandShapes.Length)];
         currentIslandShape = Globals.DuplicateTexture(currentIslandShape);
 
@@ -127,20 +127,134 @@ public class WorldGenerator : MonoBehaviour
         //rules for connecting: each town connects to 2 of it's closest towns and the closes crossroad
         //dungeons are placed randomnly, rule is at least 2 tiles away from towns, at least two dungeons per town created
         //each dungeon connects to the closest crossroad
+
+
+        CullRoads();
         DrawWorld();
+    }
+
+    void CullRoads()
+    {
+
+
+        Vector2Int[] directionToCheck = new Vector2Int[]
+        {
+            Globals.Instance.directions2D[(int)Direction.N],
+            Globals.Instance.directions2D[(int)Direction.S],
+            Globals.Instance.directions2D[(int)Direction.E],
+            Globals.Instance.directions2D[(int)Direction.W],
+            Globals.Instance.directions2D[(int)Direction.NE],
+            Globals.Instance.directions2D[(int)Direction.SE],
+            Globals.Instance.directions2D[(int)Direction.NW],
+            Globals.Instance.directions2D[(int)Direction.SW],
+        };
+
+        Vector2Int[] directionTo4WayCheck = new Vector2Int[]
+        {
+            Globals.Instance.directions2D[(int)Direction.N],
+            Globals.Instance.directions2D[(int)Direction.S],
+            Globals.Instance.directions2D[(int)Direction.E],
+            Globals.Instance.directions2D[(int)Direction.W],
+        };
+
+        //culling roads with too many borders
+        for (int x = 0; x < worldSize; x++)
+        {
+            for (int y = 0; y < worldSize; y++)
+            {
+                if (currentWorldStructures[x, y] == WorldTileType.ROAD) {
+                    int roadNeighbors = 0;
+                    foreach (Vector2Int dir in directionToCheck)
+                    {
+                        Vector2Int targetDir = new Vector2Int(x + dir.x, y+dir.y);
+                        Vector2Int originDir = targetDir;
+                        targetDir.x = Mathf.Clamp(targetDir.x, 0, worldSize - 1);
+                        targetDir.y = Mathf.Clamp(targetDir.y, 0, worldSize - 1);
+                        if(targetDir == originDir) //was not clamped so it's a valid position
+                        {
+                            WorldTileType curTile = currentWorldStructures[targetDir.x, targetDir.y];
+                            if (curTile == WorldTileType.ROAD)
+                            {
+                                roadNeighbors++;
+                            }
+                            if (curTile == WorldTileType.TOWN)
+                            {
+                                roadNeighbors--;
+                            }
+                        }
+                    }
+                    if (roadNeighbors > 6)
+                    {
+                        Debug.Log("culled road");
+                        currentWorldStructures[x, y] = WorldTileType.EMPTY;
+                    }
+                }
+            }
+        }
+
+
+        //culling roads with no connections
+        for (int x = 0; x < worldSize; x++)
+        {
+            for (int y = 0; y < worldSize; y++)
+            {
+                if (currentWorldStructures[x, y] == WorldTileType.ROAD)
+                {
+                    int roadNeighbors = 0;
+                    foreach (Vector2Int dir in directionTo4WayCheck)
+                    {
+                        Vector2Int targetDir = new Vector2Int(x + dir.x, y + dir.y);
+                        Vector2Int originDir = targetDir;
+                        targetDir.x = Mathf.Clamp(targetDir.x, 0, worldSize - 1);
+                        targetDir.y = Mathf.Clamp(targetDir.y, 0, worldSize - 1);
+                        if (targetDir == originDir) //was not clamped so it's a valid position
+                        {
+                            WorldTileType curTile = currentWorldStructures[targetDir.x, targetDir.y];
+                            if (curTile == WorldTileType.ROAD || curTile == WorldTileType.TOWN)
+                            {
+                                roadNeighbors++;
+                            }
+                        }
+                    }
+
+                    if (roadNeighbors == 0)
+                    {
+                        Debug.Log("culled disconected road");
+                        currentWorldStructures[x, y] = WorldTileType.EMPTY;
+                    }
+                }
+            }
+        }
     }
 
     void CreateRoad(Vector2Int origin, Vector2Int target)
     {
+        bool changeX = false;
         Vector2Int currentPos = origin;
         while (currentPos != target)
         {
             Vector2Int lastPos = currentPos;
-            Vector2 tempPos = Vector2.MoveTowards(currentPos, target, 0.9f);
+            Vector2 tempPos = Vector2.MoveTowards(currentPos, target, 1f);
             Vector2 distanceCheck = tempPos - currentPos;
             currentPos = new Vector2Int(Mathf.RoundToInt(tempPos.x), Mathf.RoundToInt(tempPos.y));
-            if (lastPos.x != currentPos.x && lastPos.y != currentPos.y) currentPos.x = lastPos.x;
-            
+            if (lastPos.x != currentPos.x && lastPos.y != currentPos.y)
+            {
+                if (changeX)
+                {
+                    currentPos.x = lastPos.x;
+                } else
+                {
+                    currentPos.y = lastPos.y;
+                }
+                changeX = !changeX;
+                
+            }
+
+            if (currentWorldStructures[currentPos.x, currentPos.y] == WorldTileType.ROAD) //we've connected to another road, so that's enough
+            {
+                currentPos = target;
+            }
+
             if (currentWorldStructures[currentPos.x, currentPos.y] != WorldTileType.TOWN)
             {
                 currentWorldStructures[currentPos.x, currentPos.y] = WorldTileType.ROAD;
