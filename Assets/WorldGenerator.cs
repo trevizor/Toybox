@@ -43,7 +43,7 @@ public class WorldGenerator : MonoBehaviour
 
     void GenerateBiomes()
     {
-        Random.InitState(666777);
+        //Random.InitState(666777);
         Texture2D currentIslandShape = possibleIslandShapes[Random.Range(0, possibleIslandShapes.Length)];
         currentIslandShape = Globals.DuplicateTexture(currentIslandShape);
 
