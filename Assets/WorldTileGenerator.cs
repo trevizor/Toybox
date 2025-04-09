@@ -50,51 +50,42 @@ public class WorldTileGenerator : MonoBehaviour
         int targetheightMap = Random.Range(0, possibleHeightMaps.Length);
         heightMap = Globals.DuplicateTexture(possibleHeightMaps[targetheightMap]);
         int rotateAmount = Random.Range(0, 4);
-        Debug.Log("rotate terrain");
         heightMap = Globals.RotateTexture(heightMap, rotateAmount);
         heightMap = IncreaseTerrainHeight(heightMap);
 
         if (hasExit[(int)Direction.N])
         {
-            Debug.Log("dont rotate " + Direction.N);
             int targetRoad = Random.Range(0, possibleRoads.Count);
             roadMap = Globals.DuplicateTexture(possibleRoads[targetRoad]);
             possibleRoads.RemoveAt(targetRoad);
             CompileTerrain();
-            Debug.Log("end rotate");
         }
         
         if (hasExit[(int)Direction.E])
         {
-            Debug.Log("rotate " + Direction.E);
             int targetRoad = Random.Range(0, possibleRoads.Count);
             roadMap = Globals.DuplicateTexture(possibleRoads[targetRoad]);
             possibleRoads.RemoveAt(targetRoad);
             roadMap = Globals.RotateTexture(roadMap, 1);
             CompileTerrain();
-            Debug.Log("end rotate");
         }
         
         if (hasExit[(int)Direction.S])
         {
-            Debug.Log("rotate " + Direction.S);
             int targetRoad = Random.Range(0, possibleRoads.Count);
             roadMap = Globals.DuplicateTexture(possibleRoads[targetRoad]);
             possibleRoads.RemoveAt(targetRoad);
             roadMap = Globals.RotateTexture(roadMap, 2);
             CompileTerrain();
-            Debug.Log("end rotate");
         }
         
         if (hasExit[(int)Direction.W])
         {
-            Debug.Log("rotate " + Direction.W);
             int targetRoad = Random.Range(0, possibleRoads.Count);
             roadMap = Globals.DuplicateTexture(possibleRoads[targetRoad]);
             possibleRoads.RemoveAt(targetRoad);
             roadMap = Globals.RotateTexture(roadMap, 3);
             CompileTerrain();
-            Debug.Log("end rotate");
         }
         
         transform.position = new Vector3(-(tileWidth * gridWith)/2f, 0f, -(tileWidth* gridWith)/ 2f);

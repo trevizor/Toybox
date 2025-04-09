@@ -116,16 +116,13 @@ public class Globals : MonoBehaviour
 
     public static Texture2D RotateTexture(Texture2D originalTexture, int amount)
     {
-        int amountRotated = 1;
         Texture2D newTexture = RotateTexture(originalTexture, true);
         amount--;
         while (amount > 0)
         {
             newTexture = RotateTexture(newTexture, true);
             amount--;
-            amountRotated++;
         }
-        Debug.Log("Rotated: " + amountRotated);
         return newTexture;
     }
 
