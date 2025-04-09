@@ -364,6 +364,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   worldSize: 64
   defaultTile: {fileID: 1982905354320205828, guid: 3dd31028cc8eb0248be6e29c6ca56ad9, type: 3}
+  defaultTown: {fileID: 1546971502514011746, guid: 97e2ee050fc424143b66425800bb9cdf, type: 3}
+  defaultRoad: {fileID: 1982905354320205828, guid: c373070024160c34a879f07c9faf3f05, type: 3}
   possibleIslandShapes:
   - {fileID: 2800000, guid: 5456519514877e4448f932b73598c2cd, type: 3}
   - {fileID: 2800000, guid: 0b1e0ecd6fa69274a93c570d60436720, type: 3}
@@ -375,6 +377,8 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 2965dd9c8cf3a3b4aa18a0b97f83036c, type: 3}
   - {fileID: 2800000, guid: 46e9e9c2450100547a8649220d6d06d9, type: 3}
   - {fileID: 2800000, guid: c10b50af9546d3f48a56c135eecc8e9d, type: 3}
+  townAmount: 6
+  townPositions: []
 --- !u!4 &1494774468
 Transform:
   m_ObjectHideFlags: 0

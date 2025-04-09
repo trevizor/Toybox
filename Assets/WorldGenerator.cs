@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum WorldBiomeType
@@ -26,6 +27,8 @@ public class WorldGenerator : MonoBehaviour
     public WorldBiomeType[,] currentWorldBiomes;
     public WorldTileType[,] currentWorldStructures;
     public GameObject defaultTile;
+    public GameObject defaultTown;
+    public GameObject defaultRoad;
 
     public Texture2D[] possibleIslandShapes;
     public Texture2D[] biomeShapes;
@@ -62,15 +65,87 @@ public class WorldGenerator : MonoBehaviour
         GenerateStructures();
     }
 
+    public int townAmount = 6;
+    public List<Vector2Int> townPositions;
+    public List<Vector2Int> roads;
     void GenerateStructures()
     {
+        townPositions = new List<Vector2Int>();
+        roads = new List<Vector2Int>();
+
         //insert towns into semi random places, one for each cardinal direction N NE E SE, etc
+        while (townAmount > 0)
+        {
+            int rX = Random.Range(0, worldSize);
+            int rY = Random.Range(0, worldSize);
+            if (currentWorldBiomes[rX, rY] != WorldBiomeType.WATER && townPositions.IndexOf(new Vector2Int(rX, rY)) == -1)
+            {
+                currentWorldStructures[rX, rY] = WorldTileType.TOWN;
+                townPositions.Add(new Vector2Int(rX, rY));
+                townAmount--;
+            }
+        }
 
         //create some roads connecting towns
+        foreach (Vector2Int pos in townPositions)
+        {
+            List<Vector2Int> orderedTowns = new List<Vector2Int>();
+            Vector2Int closestTown = Vector2Int.one * 900;
+            float currentTownDistance = (pos - closestTown).sqrMagnitude;
+            foreach ( Vector2Int otherPos in townPositions )
+            {
+                if(otherPos != pos)
+                {
+                    float distanceToTest = (pos - otherPos).sqrMagnitude;
+                    if (distanceToTest < currentTownDistance)
+                    {
+                        closestTown = otherPos;
+                        currentTownDistance = distanceToTest;
+                        orderedTowns.Insert(0, otherPos);
+                    } else
+                    {
+                        orderedTowns.Add(otherPos);
+                    }
+                }
+            }
+
+            int numRoads = 2;
+            while (numRoads > 0 && orderedTowns.Count > 0)
+            {
+                Vector2Int roadRef = pos - orderedTowns[0];
+                if (roads.IndexOf(roadRef) == -1)
+                {
+                    roads.Add(roadRef);
+                    roadRef = orderedTowns[0] - pos;
+                    roads.Add(roadRef);
+                    CreateRoad(pos, orderedTowns[0]);
+                    numRoads--;
+                }
+                orderedTowns.RemoveAt(0);
+            }
+        }
         //rules for connecting: each town connects to 2 of it's closest towns and the closes crossroad
         //dungeons are placed randomnly, rule is at least 2 tiles away from towns, at least two dungeons per town created
         //each dungeon connects to the closest crossroad
         DrawWorld();
+    }
+
+    void CreateRoad(Vector2Int origin, Vector2Int target)
+    {
+        Vector2Int currentPos = origin;
+        while (currentPos != target)
+        {
+            Vector2Int lastPos = currentPos;
+            Vector2 tempPos = Vector2.MoveTowards(currentPos, target, 0.9f);
+            Vector2 distanceCheck = tempPos - currentPos;
+            currentPos = new Vector2Int(Mathf.RoundToInt(tempPos.x), Mathf.RoundToInt(tempPos.y));
+            if (lastPos.x != currentPos.x && lastPos.y != currentPos.y) currentPos.x = lastPos.x;
+            
+            if (currentWorldStructures[currentPos.x, currentPos.y] != WorldTileType.TOWN)
+            {
+                currentWorldStructures[currentPos.x, currentPos.y] = WorldTileType.ROAD;
+            }
+        }
     }
 
     void DrawWorld()
@@ -79,10 +154,21 @@ public class WorldGenerator : MonoBehaviour
         {
             for (int y = 0; y < worldSize; y++)
             {
-                if (currentWorldBiomes[x, y] == WorldBiomeType.PLAINS) {
+                if (currentWorldBiomes[x, y] == WorldBiomeType.PLAINS && currentWorldStructures[x, y] != WorldTileType.ROAD) {
                     GameObject go = Instantiate(defaultTile, transform);
                     go.transform.localPosition = new Vector3(x*2f, 0f, y*2f);
                 };
+                if (currentWorldStructures[x,y] == WorldTileType.TOWN)
+                {
+                    GameObject go = Instantiate(defaultTown, transform);
+                    go.transform.localPosition = new Vector3(x * 2f, 1f, y * 2f);
+                    go.transform.localScale = Vector3.one * 0.0005f;
+                }
+                if (currentWorldStructures[x, y] == WorldTileType.ROAD)
+                {
+                    GameObject go = Instantiate(defaultRoad, transform);
+                    go.transform.localPosition = new Vector3(x * 2f, 0f, y * 2f);
+                }
             }
         }
     }
