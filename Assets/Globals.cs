@@ -44,7 +44,7 @@ public class Globals : MonoBehaviour
                 mInstance = GameObject.FindFirstObjectByType<Globals>();
                 if (mInstance == null)
                 {
-                    GameObject go = Resources.Load("Managers/Globals") as GameObject;
+                    GameObject go = Resources.Load("RPGGlobals") as GameObject;
                     go = GameObject.Instantiate(go);
                     mInstance = GameObject.FindFirstObjectByType<Globals>();
                     mInstance.Start();
@@ -58,6 +58,9 @@ public class Globals : MonoBehaviour
     public Vector3Int[] directions;
     [HideInInspector]
     public Vector2Int[] directions2D;
+
+
+    public Material roadMaterial;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

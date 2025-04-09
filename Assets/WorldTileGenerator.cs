@@ -37,6 +37,8 @@ public class WorldTileGenerator : MonoBehaviour
             hasExit[(int)Direction.W] = Random.Range(0f, 1f) > 0.5f;
         } else
         {
+            int targetSeed = GameManager.Instance.currentSeed + GameManager.Instance.currentPlayerTilePosition.x + GameManager.Instance.currentPlayerTilePosition.y;
+            Random.InitState(targetSeed);
             Debug.Log("Loading tile: " + GameManager.Instance.currentPlayerTilePosition);
             hasExit[(int)Direction.N] = CheckNeightbor(Direction.N);
             hasExit[(int)Direction.E] = CheckNeightbor(Direction.E);
@@ -208,6 +210,7 @@ public class WorldTileGenerator : MonoBehaviour
         {
             WorldTile obj = Instantiate<WorldTile>(prefabWorldTile, this.transform);
             obj.transform.localPosition = new Vector3(x * tileWidth, y * tileHeight, z * tileWidth);
+            if (y == 0) obj.TileType = TerrainTileType.ROAD;
             return obj;
         }
         return null;
@@ -234,9 +237,4 @@ public class WorldTileGenerator : MonoBehaviour
         return false;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
