@@ -473,6 +473,7 @@ GameObject:
   - component: {fileID: 178847328}
   - component: {fileID: 178847327}
   - component: {fileID: 178847331}
+  - component: {fileID: 178847332}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -592,11 +593,11 @@ Transform:
   m_GameObject: {fileID: 178847326}
   serializedVersion: 2
   m_LocalRotation: {x: -0.340364, y: 0.3367142, z: -0.1322761, w: -0.8679164}
-  m_LocalPosition: {x: 68.99876, y: 94.663, z: -72.749245}
+  m_LocalPosition: {x: 68.99876, y: 114.663, z: -72.749245}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 565968911}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
 --- !u!114 &178847331
 MonoBehaviour:
@@ -615,6 +616,22 @@ MonoBehaviour:
   intensity: 1
   offset: 0.0001
   colorOffset: {x: 0.01, y: 0.005, z: -0.01}
+--- !u!114 &178847332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 178847326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e052521113447a344964bfe81781fd8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetPosition: {fileID: 2041584683}
+  targetLookAt: {fileID: 2138627138}
+  delayAmount: 100
+  rotateDelayAmount: 100
 --- !u!43 &260800929
 Mesh:
   m_ObjectHideFlags: 0
@@ -1485,6 +1502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 178847329}
+  lookTarget: {fileID: 2138627138}
   speed: 6
   speedChange: 0.7
   currentSpeed: 0
@@ -1848,8 +1866,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 178847330}
+  - {fileID: 2041584683}
   - {fileID: 1690013664}
+  - {fileID: 2138627138}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &565968912
@@ -3708,6 +3727,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1690013663}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2041584682
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2041584683}
+  m_Layer: 0
+  m_Name: CameraTargetPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2041584683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041584682}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.340364, y: 0.3367142, z: -0.1322761, w: -0.8679164}
+  m_LocalPosition: {x: 68.99876, y: 94.663, z: -72.749245}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 565968911}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2055882890
 GameObject:
   m_ObjectHideFlags: 0
@@ -3933,6 +3983,37 @@ Transform:
   - {fileID: 131551882}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2138627137
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2138627138}
+  m_Layer: 0
+  m_Name: LookTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2138627138
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138627137}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 565968911}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &2144528086
 Mesh:
   m_ObjectHideFlags: 0
@@ -4105,6 +4186,7 @@ SceneRoots:
   - {fileID: 1531614115}
   - {fileID: 2137305105}
   - {fileID: 595698668}
+  - {fileID: 178847330}
   - {fileID: 565968911}
   - {fileID: 2129280447}
   - {fileID: 985555881}

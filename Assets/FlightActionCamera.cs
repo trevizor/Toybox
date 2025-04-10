@@ -12,6 +12,7 @@ public class FlightActionCamera : MonoBehaviour
     }
 
     public int delayAmount = 10;
+    public int rotateDelayAmount = 0;
     private void FixedUpdate()
     {
         
@@ -20,6 +21,12 @@ public class FlightActionCamera : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
+        Vector3 originalRotation = transform.localEulerAngles;
         transform.LookAt(targetLookAt);
+        if(rotateDelayAmount > 0)
+        {
+            transform.localEulerAngles = ((originalRotation * rotateDelayAmount) + transform.localEulerAngles) / (rotateDelayAmount + 1);
+        }
+        
     }
 }

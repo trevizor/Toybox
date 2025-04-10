@@ -9,6 +9,7 @@ public class ARPGControl : MonoBehaviour //test script for stuff
     public Camera mainCamera;
     private Player player;
     Rigidbody rBody;
+    public Transform lookTarget;
     // Start is called before the first frame update
     void Start()
     {
@@ -89,6 +90,7 @@ public class ARPGControl : MonoBehaviour //test script for stuff
     }
 
     public Vector3 lastSpeed = Vector3.zero;
+    public float SpeedCameraInfluence = 1f;
 
     private void FixedUpdate()
     {
@@ -102,11 +104,13 @@ public class ARPGControl : MonoBehaviour //test script for stuff
         if (targetRotation.magnitude > 0.1f)
         {
             targetSpeed = targetRotation.normalized * speed;
+            lookTarget.position = transform.position + targetRotation.normalized * speed * SpeedCameraInfluence;
         }
         else
         {
             if (!isOnGround) targetSpeed = rBody.linearVelocity;
             changeRate *= 0.75f;
+            lookTarget.position = transform.position;
         }
         if (!isOnGround) changeRate *= 0.25f;
 
