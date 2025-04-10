@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class PlayerSphere : MonoBehaviour //test script for stuff
+public class ARPGControl : MonoBehaviour //test script for stuff
 {
     public Camera mainCamera;
     private Player player;

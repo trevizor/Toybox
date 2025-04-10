@@ -1485,7 +1485,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 178847329}
-  speed: 5
+  speed: 6
   speedChange: 0.7
   currentSpeed: 0
   jumpSpeed: 8
@@ -3884,6 +3884,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07e47a38905817a40b9943854bb8a9f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 565968904}
   prefabWorldTile: {fileID: 7082443277207451927, guid: 3dd31028cc8eb0248be6e29c6ca56ad9, type: 3}
   possibleHeightMaps:
   - {fileID: 2800000, guid: 3e08689745e3d7047b1158938f1a5da1, type: 3}

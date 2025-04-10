@@ -11,7 +11,7 @@ public class ChunkExit : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        PlayerSphere player = other.gameObject.GetComponent<PlayerSphere>();
+        ARPGControl player = other.gameObject.GetComponent<ARPGControl>();
         if (player)
         {
             Vector2Int currentPlayerPos = GameManager.Instance.currentPlayerTilePosition;

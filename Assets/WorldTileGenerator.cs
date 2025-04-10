@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class WorldTileGenerator : MonoBehaviour
 {
+    public ARPGControl player;
+
     float tileWidth = 2f;
     float tileHeight = 1f;
 
@@ -92,6 +94,57 @@ public class WorldTileGenerator : MonoBehaviour
         
         transform.position = new Vector3(-(tileWidth * gridWith)/2f, 0f, -(tileWidth* gridWith)/ 2f);
         Generate();
+        CalculatePlayerSpawn();
+    }
+
+    public void CalculatePlayerSpawn()
+    {
+        Vector3Int currentCheckPos = new Vector3Int(0,0,0);
+        Vector3Int checkDirection = Vector3Int.zero;
+        int spawnOffset = 5;
+        switch (GameManager.Instance.playerLastTravelDirection)
+        {
+            case Direction.N:
+                currentCheckPos.z = spawnOffset;
+                checkDirection = new Vector3Int(1,0,0);
+                break;
+            case Direction.S:
+                currentCheckPos.z = gridWith - spawnOffset;
+                checkDirection = new Vector3Int(1, 0, 0);
+                break;
+            case Direction.E:
+                currentCheckPos.x = gridWith - spawnOffset;
+                checkDirection = new Vector3Int(0, 0, 1);
+                break;
+            case Direction.W:
+                currentCheckPos.x = spawnOffset;
+                checkDirection = new Vector3Int(0, 0, 1);
+                break;
+        }
+
+        List<Vector3Int> possibleSpawnPositions = new List<Vector3Int>();
+
+        for (int i = 0; i<gridWith- spawnOffset; i++)
+        {
+            if (worldTiles[currentCheckPos.y+1][currentCheckPos.x, currentCheckPos.z] == null)
+            {
+                if (worldTiles[currentCheckPos.y][currentCheckPos.x, currentCheckPos.z] != null &&
+                    worldTiles[currentCheckPos.y][currentCheckPos.x, currentCheckPos.z].TileType == TerrainTileType.ROAD)
+                {
+                    possibleSpawnPositions.Add(currentCheckPos);
+                }
+            }
+            currentCheckPos += checkDirection;
+        }
+
+        if (possibleSpawnPositions.Count > 0)
+        {
+            Vector3 targetPosition = possibleSpawnPositions[Random.Range(0, possibleSpawnPositions.Count)];
+            Debug.Log("move player to position:");
+            Debug.Log(targetPosition);
+            targetPosition = new Vector3((targetPosition.x) * tileWidth, (targetPosition.y+2) * tileHeight, (targetPosition.z) * tileWidth);
+            player.transform.position = targetPosition + transform.position; //maybe?
+        }
     }
 
     Texture2D IncreaseTerrainHeight(Texture2D target)
