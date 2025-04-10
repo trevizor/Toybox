@@ -10,10 +10,13 @@ public class ARPGControl : MonoBehaviour //test script for stuff
     private Player player;
     Rigidbody rBody;
     public Transform lookTarget;
+    public Transform CameraPivot;
+    public Transform CameraTargetPosition;
     // Start is called before the first frame update
     void Start()
     {
         if(!mainCamera) mainCamera = Camera.main;
+        mainCamera.transform.position = CameraTargetPosition.position;
         rBody = GetComponent<Rigidbody>();
     }
 
@@ -24,12 +27,17 @@ public class ARPGControl : MonoBehaviour //test script for stuff
 
     float vertical = 0f;
     float horizontal = 0f;
+    float lookX = 0f;
     bool isHoldingJump = false;
     // Update is called once per frame
     void Update()
     {
         vertical = player.GetAxis("Vertical");
         horizontal = player.GetAxis("Horizontal");
+        
+        //lookX = player.GetAxis("HorizontalLook");
+        //lookX += Input.GetAxis("Mouse X") * 0.25f; //uses mouse raw input 
+
         isHoldingJump = player.GetButton("Jump");
         if (player.GetButtonDown("Jump")) {
             if (isOnGround || wasOnGround) Jump();
@@ -98,20 +106,25 @@ public class ARPGControl : MonoBehaviour //test script for stuff
         targetRotation = Vector3.Cross(Vector3.up, Vector3.Cross(targetRotation.normalized, Vector3.up));
         Vector3 targetSpeed = Vector3.zero;
         float changeRate = speedChange;
-        
+        CameraPivot.localEulerAngles += new Vector3(0f, lookX, 0f);
         isOnGround = GetGrounded();
-        
+        Vector3 targetCameraRefPosition = transform.position;
         if (targetRotation.magnitude > 0.1f)
         {
             targetSpeed = targetRotation.normalized * speed;
-            lookTarget.position = transform.position + targetRotation.normalized * speed * SpeedCameraInfluence;
+            targetCameraRefPosition = transform.position + rBody.linearVelocity * SpeedCameraInfluence;
         }
         else
         {
-            if (!isOnGround) targetSpeed = rBody.linearVelocity;
+            if (!isOnGround)
+            {
+                targetSpeed = rBody.linearVelocity;
+                targetCameraRefPosition = transform.position + rBody.linearVelocity * SpeedCameraInfluence;
+            }
             changeRate *= 0.75f;
-            lookTarget.position = transform.position;
         }
+
+        lookTarget.position = (lookTarget.position + targetCameraRefPosition)/2f;
         if (!isOnGround) changeRate *= 0.25f;
 
 

@@ -15,8 +15,7 @@ public class FlightActionCamera : MonoBehaviour
     public int rotateDelayAmount = 0;
     private void FixedUpdate()
     {
-        
-        this.transform.position = (this.transform.position* delayAmount + targetPosition.position)/ (delayAmount+1f);
+        this.transform.position = (this.transform.position * delayAmount + targetPosition.position) / (delayAmount + 1f);
     }
     // Update is called once per frame
     void LateUpdate()
