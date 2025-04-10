@@ -464,6 +464,7 @@ MonoBehaviour:
   defaultTile: {fileID: 1982905354320205828, guid: 4e93ab9d3831adb4cb579f5fe74a2758, type: 3}
   defaultTown: {fileID: 1546971502514011746, guid: d5cdb043eed9aa54c9b89b656b09b72b, type: 3}
   defaultRoad: {fileID: 1982905354320205828, guid: 4e34c6e7a06063f4192a4e9b111d6d50, type: 3}
+  PlayerPin: {fileID: 9138984733827657713, guid: 4cfb11100eda2eb4ab70888b4bb18133, type: 3}
   wordMap: {fileID: 387880058}
   possibleIslandShapes:
   - {fileID: 2800000, guid: 5456519514877e4448f932b73598c2cd, type: 3}

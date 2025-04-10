@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/WorldChunk.unity
     guid: a273f2211d0f7dc49a6a56529c419a2b
+  - enabled: 1
+    path: Assets/NetcodeForEntitiesSetup/Scenes/Gameplay.unity
+    guid: 18bc681cc73858e4caf29c78789998ac
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

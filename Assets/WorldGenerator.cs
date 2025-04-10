@@ -29,6 +29,7 @@ public class WorldGenerator : MonoBehaviour
     public GameObject defaultTile;
     public GameObject defaultTown;
     public GameObject defaultRoad;
+    public GameObject PlayerPin;
     public GameObject wordMap;
 
     public Texture2D[] possibleIslandShapes;
@@ -287,32 +288,40 @@ public class WorldGenerator : MonoBehaviour
     {
         if (wordMap)
         {
-            
             for (int x = 0; x < worldSize; x++)
             {
                 for (int y = 0; y < worldSize; y++)
                 {
                     GameObject go = null;
+                    int actualY = worldSize - y;
                     if (currentWorldBiomes[x, y] == WorldBiomeType.PLAINS && currentWorldStructures[x, y] != WorldTileType.ROAD)
                     {
                         go = Instantiate(defaultTile, wordMap.transform);
-                        go.transform.localPosition = new Vector3(x * 2f, 0f, y * 2f);
+                        go.transform.localPosition = new Vector3(x * 2f, 0f, actualY * 2f);
                     };
                     if (currentWorldStructures[x, y] == WorldTileType.TOWN)
                     {
                         go = Instantiate(defaultTown, wordMap.transform);
-                        go.transform.localPosition = new Vector3(x * 2f, 1f, y * 2f);
+                        go.transform.localPosition = new Vector3(x * 2f, 1f, actualY * 2f);
                         go.transform.localScale = Vector3.one * 0.0005f;
                     }
                     if (currentWorldStructures[x, y] == WorldTileType.ROAD)
                     {
                         go = Instantiate(defaultRoad, wordMap.transform);
-                        go.transform.localPosition = new Vector3(x * 2f, 0f, y * 2f);
+                        go.transform.localPosition = new Vector3(x * 2f, 0f, actualY * 2f);
+                    }
+                    if (GameManager.Instance.currentPlayerTilePosition == new Vector2Int(x,y))
+                    {
+                        go = Instantiate(PlayerPin, wordMap.transform);
+                        go.transform.localPosition = new Vector3(x * 2f, 0f, actualY * 2f);
+                        go.transform.localScale = Vector3.one * 0.0005f;
                     }
                     if (go != null)
                     {
                         go.name = "TILE[" + x + "," + y + "]";
-                        go.AddComponent<WorldTileClickTeleport>();
+                        WorldTileClickTeleport teleporter = go.AddComponent<WorldTileClickTeleport>();
+                        teleporter.targetX = x;
+                        teleporter.targetY = y;
                     }
                 }
             }

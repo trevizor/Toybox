@@ -3,6 +3,8 @@ using UnityEngine.EventSystems;
 
 public class WorldTileClickTeleport : MonoBehaviour, IPointerDownHandler
 {
+    public int targetX = 0;
+    public int targetY = 0;
     private void Start()
     {
         AddPhysics2DRaycaster();
@@ -13,8 +15,8 @@ public class WorldTileClickTeleport : MonoBehaviour, IPointerDownHandler
         Debug.Log("Clicked: " + eventData.pointerCurrentRaycast.gameObject.name);
         Debug.Log("Position: " + eventData.pointerCurrentRaycast.gameObject.transform.localPosition);
         Vector2Int targetPos = Vector2Int.zero;
-        targetPos.x = Mathf.RoundToInt(transform.localPosition.x / 2f);
-        targetPos.y = Mathf.RoundToInt(transform.localPosition.z / 2f);
+        targetPos.x = targetX;
+        targetPos.y = targetY;
         GameManager.Instance.LoadAreaMap(targetPos.x, targetPos.y, Direction.N);
     }
 
