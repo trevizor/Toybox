@@ -8,6 +8,7 @@ public class AirPlane : MonoBehaviour //test script for stuff
 {
     public Camera mainCamera;
     public Vector3 anchorPoint = Vector3.zero;
+    public Transform frontPoint;
     private Player player;
     Rigidbody rBody;
     // Start is called before the first frame update
@@ -99,6 +100,7 @@ public class AirPlane : MonoBehaviour //test script for stuff
         Debug.Log(gravityMult);
         Debug.DrawRay(transform.position, gravityCancel * Physics.gravity);
         rBody.AddForce(Physics.gravity * gravityCancel);
+        frontPoint.transform.position = transform.position + transform.forward * 15f * (currentSpeed / (speed / 2f));
         //rBody.AddForce(Physics.gravity * -1f);
     }
 }

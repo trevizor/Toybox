@@ -461,6 +461,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a5e0cdef36ba31c44be9179be8016572, type: 3}
+--- !u!1 &111994464
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 111994465}
+  m_Layer: 0
+  m_Name: CameraPositionRef
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &111994465
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111994464}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.000011444091, y: 5.5, z: -13.049995}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4110226991071536931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &138542918
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2906,6 +2937,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ed2da3f413802154e8981405933bd634, type: 3}
+--- !u!1 &987028010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 987028011}
+  m_Layer: 0
+  m_Name: CameraLookRef
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &987028011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987028010}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.000011444091, y: 5.5, z: -13.049995}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4110226991071536931}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &994696968
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4343,6 +4405,7 @@ GameObject:
   - component: {fileID: 1359162831}
   - component: {fileID: 1359162830}
   - component: {fileID: 1359162829}
+  - component: {fileID: 1359162833}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -4461,13 +4524,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1359162828}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.000011444091, y: 5.5, z: -13.049995}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.000011444091, y: 8.95, z: -13.049995}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4110226991071536931}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1359162833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359162828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e052521113447a344964bfe81781fd8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetPosition: {fileID: 111994465}
+  targetLookAt: {fileID: 987028011}
 --- !u!1001 &1388946229
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7399,7 +7476,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1359162832}
+  - {fileID: 111994465}
+  - {fileID: 987028011}
   - {fileID: 615389299484030890}
   - {fileID: 1813794231122205291}
   - {fileID: 3852333884775059661}
@@ -7422,6 +7500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 1359162831}
   anchorPoint: {x: 0, y: 0, z: 0}
+  frontPoint: {fileID: 987028011}
   currentDist: 0
   speed: 50
   speedChange: 0.5
@@ -8272,6 +8351,7 @@ SceneRoots:
   - {fileID: 1092088814}
   - {fileID: 1659176729}
   - {fileID: 1421426449}
+  - {fileID: 1359162832}
   - {fileID: 4110226991071536931}
   - {fileID: 5206584740662271542}
   - {fileID: 1694177488}
