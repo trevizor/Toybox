@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f85451c6204b6224ea2388710f8287b5
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/Tilesets/Octotiles/Brick/material/octotiles_town_bricks.mat
+  uploadId: 746653

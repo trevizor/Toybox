@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d396276d29020dc47aa6ce7148eb21d4
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/core/Graphics/loadable/mat_placetile.mat
+  uploadId: 746653

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fa42f9e85ea45484da7f36879b0c293d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/Tilesets/Octotiles/Fence/prefabs/animation/gate_open.anim
+  uploadId: 746653

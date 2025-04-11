@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e2dbe10c0bf9f4646907719bc03c8196
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/common/Shaders/HLSL/StochasticSampling.hlsl
+  uploadId: 746653

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 7bb9ab7f1a4e82140945ffe44a27a93b
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  preprocessorOverride: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/common/Shaders/HLSL/StencilOnly.shader
+  uploadId: 746653

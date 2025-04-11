@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 6485b817ce2ac9d4586aeab25520db9f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/brushes/DefaultBrushes.asset
+  uploadId: 746653

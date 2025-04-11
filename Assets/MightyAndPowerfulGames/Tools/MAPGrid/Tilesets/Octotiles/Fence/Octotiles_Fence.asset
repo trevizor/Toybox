@@ -1,0 +1,2451 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ce6891d0b943cd4a88b32785437d8a5, type: 3}
+  m_Name: Octotiles_Fence
+  m_EditorClassIdentifier: 
+  editorColor: {r: 0.24519402, g: 0.5471698, b: 0.46849886, a: 1}
+  tiles:
+  - tileDefinitionType: 0
+    tilePlacementMask: -1
+    name: Fence Metal Edge
+    editorColor: {r: 1, g: 1, b: 1, a: 1}
+    meshConfig:
+      mesh: {fileID: -5063914886608605447, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+      meshOffset: {x: 0, y: 0.02, z: 0}
+      additionalMeshRotation: {x: 0, y: 0, z: 0}
+      overrideRuleTileLayer: 1
+      tileLayer: 32
+      overrideOcclusionSettings: 1
+      canBeOccluded: 1
+      canOccludeOtherTiles: 0
+      overrideCollider: 1
+      colliderMode: 2
+      customColliderMesh: {fileID: 0}
+      colliderScale: {x: 1, y: 1, z: 1}
+    smoothMeshSeams: 0
+    meshSmoothingAngle: 80
+    material: {fileID: 2100000, guid: 4165dd4f9d3521b45a9473a01459effa, type: 2}
+    scaleMesh_XAxis: 1
+    scaleMesh_YAxis: 1
+    scaleMesh_ZAxis: 1
+    customMeshScale: {x: 1, y: 1.25, z: 1}
+    layer: 0
+    staticFlags: -1
+    canIntersectTheseTileLayers: 0
+    allowDiagonalIntersection: 0
+    isDiggable: 0
+    requiredDigStrength: 1
+    tileLayerPresets:
+    - tileLayer: 33
+      name: GF
+    - tileLayer: 35
+      name: GSF
+    - tileLayer: 1
+      name: G
+    - tileLayer: 16
+      name: A
+    - tileLayer: 51
+      name: GSAF
+    - tileLayer: 17
+      name: GA
+    - tileLayer: 32
+      name: F
+    - tileLayer: 49
+      name: GAF
+    - tileLayer: 41
+      name: GFP
+    rules:
+    - name: Join - Corner - EDGE
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 8005249720367344121, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: 8005249720367344121, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 0
+          value_Vector3List: []
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 6
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 0
+          value_Vector3List: []
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: 8005249720367344121, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 1
+        shouldOverwriteMeshOffset: 1
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: 1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_edge_post_join_corner
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 16
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 19
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 21
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000200000000000000020000000000000001000000000000000100000000000000
+          tileLayersGrid: ffffffff20000000ffffffff20000000ffffffff21000000ffffffff21000000ffffffff
+          tileLayerPresets: 050000000600000005000000060000000500000000000000050000000000000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000200000000000000020000000200000000000000000000000000000001000000
+          tileLayersGrid: ffffffff11000000ffffffff1100000010000000ffffffffffffffffffffffff11000000
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 11
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 16
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 19
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 21
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000200000001000000020000000000000000000000000000000100000000000000
+          tileLayersGrid: ffffffff200000003100000020000000ffffffff31000000ffffffff31000000ffffffff
+          tileLayerPresets: 050000000600000007000000060000000500000001000000050000000700000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000200000000000000020000000200000000000000000000000000000001000000
+          tileLayersGrid: ffffffff11000000ffffffff1100000010000000ffffffffffffffffffffffff11000000
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 15
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 19
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 21
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000200000000000000020000000000000001000000010000000000000000000000
+          tileLayersGrid: ffffffff200000003100000020000000ffffffff310000003100000031000000ffffffff
+          tileLayerPresets: 050000000600000001000000060000000500000007000000070000000100000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000200000000000000020000000200000000000000000000000000000001000000
+          tileLayersGrid: ffffffff11000000ffffffff1100000010000000ffffffffffffffffffffffff11000000
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 11
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 15
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 19
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 21
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000200000001000000020000000000000000000000010000000000000000000000
+          tileLayersGrid: ffffffff200000003100000020000000ffffffff310000003100000031000000ffffffff
+          tileLayerPresets: 050000000600000007000000060000000500000001000000070000000100000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000200000000000000020000000200000000000000000000000000000001000000
+          tileLayersGrid: ffffffff11000000ffffffff1100000010000000ffffffffffffffffffffffff11000000
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000500000005000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Join - 2
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 8426983758295782517, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: 8426983758295782517, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: 8426983758295782517, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_2
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 12
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 41
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 41
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000010000000000000001000000000000000000000000000000
+          tileLayersGrid: ffffffff21000000ffffffff29000000ffffffff29000000ffffffff21000000ffffffff
+          tileLayerPresets: 050000000000000005000000080000000500000008000000050000000000000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff11000000ffffffffffffffff11000000ffffffff
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000300000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 15
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000001000000010000000000000000000000
+          tileLayersGrid: ffffffff21000000ffffffff31000000ffffffff2100000021000000ffffffffffffffff
+          tileLayerPresets: 050000000000000005000000010000000500000000000000000000000500000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000200000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff11000000ffffffffffffffff11000000ffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 12
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 17
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000010000000000000000000000000000000000000001000000
+          tileLayersGrid: ffffffffffffffffffffffff21000000ffffffff3100000031000000ffffffff21000000
+          tileLayerPresets: 050000000500000005000000000000000500000001000000010000000500000000000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000200000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff11000000ffffffffffffffff11000000ffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 15
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 17
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000010000000000000001000000
+          tileLayersGrid: ffffffffffffffffffffffff31000000ffffffff3100000021000000ffffffff21000000
+          tileLayerPresets: 050000000500000005000000010000000500000001000000000000000500000000000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000200000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff11000000ffffffffffffffff11000000ffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 1
+    - name: Join - Diagonal 2
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 7514691110685340678, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: 7514691110685340678, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: 7514691110685340678, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_diagonal_2
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 11
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 15
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000001000000000000000000000000000000010000000000000000000000
+          tileLayersGrid: ffffffffffffffff21000000ffffffffffffffffffffffff21000000ffffffffffffffff
+          tileLayerPresets: 050000000500000000000000050000000500000005000000000000000500000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000000000001000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff10000000ffffffffffffffffffffffff11000000
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 15
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000001000000010000000000000000000000
+          tileLayersGrid: ffffffffffffffff31000000ffffffffffffffff3100000031000000ffffffffffffffff
+          tileLayerPresets: 050000000500000001000000050000000500000007000000070000000500000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000000000001000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff10000000ffffffffffffffffffffffff11000000
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 11
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 16
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000001000000000000000000000000000000000000000100000000000000
+          tileLayersGrid: ffffffffffffffff31000000ffffffffffffffff310000003100000031000000ffffffff
+          tileLayerPresets: 050000000500000007000000050000000500000001000000010000000700000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000000000001000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff10000000ffffffffffffffffffffffff11000000
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 16
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000200000000000000020000000000000001000000000000000100000000000000
+          tileLayersGrid: ffffffff200000003100000020000000ffffffff310000003100000031000000ffffffff
+          tileLayerPresets: 050000000600000001000000060000000500000007000000010000000700000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000000000001000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff10000000ffffffffffffffffffffffff11000000
+          tileLayerPresets: 050000000500000005000000050000000300000005000000050000000500000005000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Join - End - A
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: -2389592218309026641, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: -2389592218309026641, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: -2389592218309026641, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_1
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000020000000000000001000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffff21000000ffffffff21000000ffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000000000000500000000000000050000000500000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff01000000ffffffffffffffff11000000ffffffff
+          tileLayerPresets: 050000000500000005000000050000000400000005000000050000000300000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 9
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 10
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 14
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 17
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 1
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 020000000200000000000000020000000000000002000000000000000000000001000000
+          tileLayersGrid: 3100000031000000ffffffff31000000ffffffff31000000ffffffffffffffff31000000
+          tileLayerPresets: 070000000700000005000000070000000500000007000000050000000500000007000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000200000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff01000000ffffffffffffffff11000000ffffffff
+          tileLayerPresets: 050000000500000005000000050000000200000005000000050000000500000005000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Join - End - B
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: -2389592218309026641, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: -2389592218309026641, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: -2389592218309026641, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_1
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000500000005000000050000000500000005000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000020000000000000001000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffff21000000ffffffff21000000ffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000000000000500000000000000050000000500000005000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffff11000000ffffffffffffffff01000000ffffffffffffffffffffffffffffffff
+          tileLayerPresets: 050000000500000005000000050000000200000005000000050000000500000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 11
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 14
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 15
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 19
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 1
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 330000003300000033000000330000003300000033000000330000003300000033000000
+          tileLayerPresets: 080000000800000008000000080000000800000008000000080000000800000008000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000001000000020000000000000002000000020000000200000000000000
+          tileLayersGrid: 330000003300000031000000310000003300000031000000310000003100000033000000
+          tileLayerPresets: 080000000800000007000000070000000800000007000000070000000700000008000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000200000000000000000000000100000000000000000000000000000000000000
+          tileLayersGrid: 330000001100000033000000330000000100000033000000330000003300000033000000
+          tileLayerPresets: 080000000500000008000000080000000200000008000000080000000800000008000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Join - Diagonal End - A
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 5186225772609030317, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: 5186225772609030317, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: 5186225772609030317, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_diagonal_1
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 11
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 15
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000310000003100000031000000
+          tileLayerPresets: 010000000100000001000000010000000100000001000000010000000100000001000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000001000000000000000000000000000000020000000000000000000000
+          tileLayersGrid: 310000003100000021000000310000003100000031000000210000003100000031000000
+          tileLayerPresets: 010000000100000000000000010000000100000001000000000000000100000001000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000000000001000000
+          tileLayersGrid: 310000003100000031000000310000001000000001000000310000003100000011000000
+          tileLayerPresets: 010000000100000001000000010000000300000004000000010000000100000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 15
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 21
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 51
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 23
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 1
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000310000003100000031000000
+          tileLayerPresets: 010000000100000001000000010000000100000001000000010000000100000001000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000100000000000000000000000000000000000000020000000200000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000200000002000000031000000
+          tileLayerPresets: 010000000700000001000000010000000100000001000000060000000600000001000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000010000000100000002000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000330000001000000001000000310000003100000011000000
+          tileLayerPresets: 010000000100000001000000040000000300000002000000010000000100000003000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 15
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 19
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 16
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000310000003100000031000000
+          tileLayerPresets: 010000000100000001000000010000000100000001000000010000000100000001000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000020000000000000001000000020000000200000000000000
+          tileLayersGrid: 310000003100000031000000200000003100000020000000200000002000000031000000
+          tileLayerPresets: 010000000100000007000000060000000100000006000000060000000600000001000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000200000000000000000000000100000000000000000000000000000000000000
+          tileLayersGrid: 310000001100000031000000310000001000000001000000310000003100000011000000
+          tileLayerPresets: 010000000500000001000000010000000300000004000000010000000100000005000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 11
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 15
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 16
+        - neighbor: 26
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000200000002000000031000000
+          tileLayerPresets: 010000000100000007000000010000000100000001000000060000000600000001000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000001000000000000000000000000000000020000000200000000000000
+          tileLayersGrid: 310000003100000031000000200000003100000020000000200000002000000031000000
+          tileLayerPresets: 010000000100000007000000060000000100000006000000060000000600000001000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000000000002000000
+          tileLayersGrid: 310000001100000031000000310000001000000001000000310000003100000011000000
+          tileLayerPresets: 010000000500000001000000010000000300000004000000010000000100000005000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Offset Mesh
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 0}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 4
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: -0.5}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 0
+        usedMesh: {fileID: 0}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 1
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: 0
+        indexOfScaleSettings: -1
+        hasStopState: 0
+        name: New Tile State
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 0
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 12
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 35
+        - neighbor: 21
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 1
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000030000000300000003000000030000000300000003000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000010000000000000000000000000000000000000000000000
+          tileLayersGrid: 110000002000000011000000230000001100000011000000110000001100000011000000
+          tileLayerPresets: 030000000700000003000000010000000300000003000000030000000300000003000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000010000000100000000000000000000000200000000000000
+          tileLayersGrid: 110000002000000011000000110000000100000011000000110000001100000011000000
+          tileLayerPresets: 030000000700000003000000050000000200000003000000030000000500000003000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 35
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 1
+        - neighbor: 23
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000030000000300000003000000030000000300000003000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000001000000000000000000000000000000
+          tileLayersGrid: 110000002000000011000000110000001100000023000000110000001100000011000000
+          tileLayerPresets: 030000000700000003000000030000000300000001000000030000000300000003000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000001000000000000000200000000000000
+          tileLayersGrid: 110000001100000011000000110000000100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000030000000200000005000000030000000500000003000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 21
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 23
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000030000000300000003000000030000000300000003000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000030000000300000003000000030000000300000003000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000010000000100000001000000000000000200000000000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000050000000500000005000000030000000500000003000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 17
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 1
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000030000000300000003000000030000000300000003000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000001000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000110000001100000020000000
+          tileLayerPresets: 030000000300000003000000030000000300000003000000030000000300000006000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000200000000000000
+          tileLayersGrid: 110000001100000011000000110000000100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000050000000200000005000000030000000500000003000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 15
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 1
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000030000000300000003000000030000000300000003000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000010000000000000000000000
+          tileLayersGrid: 110000001100000011000000110000001100000011000000200000001100000020000000
+          tileLayerPresets: 030000000300000003000000030000000300000003000000060000000300000006000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000200000000000000
+          tileLayersGrid: 110000001100000011000000110000000100000011000000110000001100000011000000
+          tileLayerPresets: 030000000300000003000000050000000200000005000000030000000500000003000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Join - Corner - NORMAL
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: -4923558983460252636, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: -4923558983460252636, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 0
+          value_Vector3List: []
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 6
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 0
+          value_Vector3List: []
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: -4923558983460252636, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 1
+        shouldOverwriteMeshOffset: 1
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: 1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_corner
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 19
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 51
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 51
+        - neighbor: 23
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 51
+        - neighbor: 25
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 51
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 390000003900000039000000390000003900000039000000390000003900000039000000
+          tileLayerPresets: 090000000900000009000000090000000900000009000000090000000900000009000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000100000000000000020000000000000001000000000000000200000000000000
+          tileLayersGrid: 390000002100000039000000200000003900000021000000390000002000000039000000
+          tileLayerPresets: 090000000000000009000000060000000900000000000000090000000600000009000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000100000000000000000000000100000001000000000000000100000000000000
+          tileLayersGrid: 390000003300000039000000390000003300000033000000390000003300000039000000
+          tileLayerPresets: 090000000400000009000000090000000400000004000000090000000400000009000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 12
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 32
+        - neighbor: 19
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 21
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 23
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 390000003900000039000000390000003900000039000000390000003900000039000000
+          tileLayerPresets: 090000000900000009000000090000000900000009000000090000000900000009000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000100000000000000020000000000000001000000000000000200000000000000
+          tileLayersGrid: 390000003100000039000000200000003900000031000000390000002000000039000000
+          tileLayerPresets: 090000000700000009000000060000000900000007000000090000000600000009000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000100000000000000010000000100000001000000000000000000000000000000
+          tileLayersGrid: 390000003100000039000000310000003100000031000000390000003900000039000000
+          tileLayerPresets: 090000000700000009000000070000000700000007000000090000000900000009000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Join - Threeway - NORMAL
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 5818962589592637956, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: 5818962589592637956, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: 5818962589592637956, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_3
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 0
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 12
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 19
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 21
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 23
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000310000003100000031000000
+          tileLayerPresets: 010000000100000001000000010000000100000001000000010000000100000001000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000100000000000000010000000000000001000000000000000200000000000000
+          tileLayersGrid: 310000002100000031000000210000003100000021000000310000002100000031000000
+          tileLayerPresets: 010000000000000001000000000000000100000000000000010000000000000001000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000100000000000000010000000100000001000000000000000100000000000000
+          tileLayersGrid: 310000001100000031000000110000001100000011000000310000001100000031000000
+          tileLayerPresets: 010000000500000001000000050000000500000005000000010000000500000001000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Join - Fourway - NORMAL
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 4615708033745919097, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: 4615708033745919097, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: 4615708033745919097, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_3
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 12
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 16
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 19
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 21
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 23
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000310000003100000031000000
+          tileLayerPresets: 010000000100000001000000010000000100000001000000010000000100000001000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000100000000000000010000000000000001000000000000000100000000000000
+          tileLayersGrid: 310000002100000031000000210000003100000021000000310000002100000031000000
+          tileLayerPresets: 010000000000000001000000000000000100000000000000010000000000000001000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000100000000000000010000000100000001000000000000000100000000000000
+          tileLayersGrid: 310000001100000031000000110000001100000011000000310000001100000031000000
+          tileLayerPresets: 010000000500000001000000050000000500000005000000010000000500000001000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Join - Threeway - EDGE
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 5818962589592637956, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions:
+        - not: 0
+          conditionType: 0
+        actions:
+        - actionType: 0
+          value_Mesh: {fileID: 8865331158881418450, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 1
+        usedMesh: {fileID: 8865331158881418450, guid: 099574b8e0da35c4b8173c39b30b09d5, type: 3}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: fence_metal_post_join_3
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 1
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 12
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 33
+        - neighbor: 19
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 21
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 23
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000310000003100000031000000
+          tileLayerPresets: 010000000100000001000000010000000100000001000000010000000100000001000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000100000000000000010000000000000001000000000000000200000000000000
+          tileLayersGrid: 310000003100000031000000210000003100000021000000310000002100000031000000
+          tileLayerPresets: 010000000700000001000000000000000100000000000000010000000000000001000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000100000000000000010000000100000001000000000000000200000000000000
+          tileLayersGrid: 310000001100000031000000110000001100000011000000310000001100000031000000
+          tileLayerPresets: 010000000500000001000000050000000500000005000000010000000500000001000000
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 10
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 12
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 16
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 49
+        - neighbor: 19
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 21
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 23
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000310000003100000031000000
+          tileLayerPresets: 010000000100000001000000010000000100000001000000010000000100000001000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000100000000000000010000000000000001000000000000000200000000000000
+          tileLayersGrid: 310000003100000031000000310000003100000031000000310000003100000031000000
+          tileLayerPresets: 010000000700000001000000070000000100000007000000010000000700000001000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000100000000000000010000000100000001000000000000000200000000000000
+          tileLayersGrid: 310000001100000031000000110000001100000011000000310000001100000031000000
+          tileLayerPresets: 010000000500000001000000050000000500000005000000010000000500000001000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    ruleIndexList: 06000000090000000a0000000800000002000000010000000000000007000000050000000300000004000000
+    useCustomAttributes: 1
+    customAttributeName_A: Allow Edge Joins
+    customAttributeName_B: None
+    isTileFoldoutOpen: 0
+    isRulesFoldoutOpen: 0
+  - tileDefinitionType: 0
+    tilePlacementMask: -1
+    name: Gate
+    editorColor: {r: 1, g: 1, b: 1, a: 1}
+    meshConfig:
+      mesh: {fileID: 0}
+      meshOffset: {x: 0, y: 0.02, z: 0}
+      additionalMeshRotation: {x: 0, y: 0, z: 0}
+      overrideRuleTileLayer: 1
+      tileLayer: 512
+      overrideOcclusionSettings: 1
+      canBeOccluded: 0
+      canOccludeOtherTiles: 0
+      overrideCollider: 1
+      colliderMode: 0
+      customColliderMesh: {fileID: 0}
+      colliderScale: {x: 1, y: 1, z: 1}
+    smoothMeshSeams: 0
+    meshSmoothingAngle: 80
+    material: {fileID: 0}
+    scaleMesh_XAxis: 1
+    scaleMesh_YAxis: 1
+    scaleMesh_ZAxis: 1
+    customMeshScale: {x: 1, y: 1.25, z: 1}
+    layer: 0
+    staticFlags: 0
+    canIntersectTheseTileLayers: 0
+    allowDiagonalIntersection: 0
+    isDiggable: 0
+    requiredDigStrength: 1
+    tileLayerPresets:
+    - tileLayer: 49
+      name: GAF
+    - tileLayer: 17
+      name: GA
+    rules:
+    - name: Fit to Rotation
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 0}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 8
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 2750216807444786537, guid: 08361644006592743ac55e0e0a0f8165, type: 3}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 0
+        usedMesh: {fileID: 0}
+        hasPrefab: 1
+        usedPrefab: {fileID: 2750216807444786537, guid: 08361644006592743ac55e0e0a0f8165, type: 3}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: New Tile State
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 0
+        relationRules:
+        - neighbor: 12
+          requiredNeighborState: 1
+          checkTileLayers: 0
+          tileLayer: 32
+        - neighbor: 14
+          requiredNeighborState: 1
+          checkTileLayers: 0
+          tileLayer: 32
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 000000000000000000000000000000000000000000000000000000000000000000000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000010000000000000001000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffff20000000ffffffff20000000ffffffffffffffffffffffff
+          tileLayerPresets: 000000000000000000000000000000000000000000000000000000000000000000000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 000000000000000000000000000000000000000000000000000000000000000000000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Default
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 0}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 8
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 2750216807444786537, guid: 08361644006592743ac55e0e0a0f8165, type: 3}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        - actionType: 7
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: 0}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 0
+        usedMesh: {fileID: 0}
+        hasPrefab: 1
+        usedPrefab: {fileID: 2750216807444786537, guid: 08361644006592743ac55e0e0a0f8165, type: 3}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 0
+        shouldOverwriteMeshOffset: 0
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: -1
+        indexOfScaleSettings: -1
+        hasStopState: 1
+        name: New Tile State
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 0
+        relationRules: []
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 000000000000000000000000000000000000000000000000000000000000000000000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffff20000000ffffffff20000000ffffffffffffffffffffffff
+          tileLayerPresets: 000000000000000000000000000000000000000000000000000000000000000000000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 000000000000000000000000000000000000000000000000000000000000000000000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    - name: Offset Towards Edge
+      isEnabled: 1
+      meshConfig:
+        mesh: {fileID: 0}
+        meshOffset: {x: 0, y: 0, z: 0}
+        additionalMeshRotation: {x: 0, y: 0, z: 0}
+        overrideRuleTileLayer: 0
+        tileLayer: 0
+        overrideOcclusionSettings: 0
+        canBeOccluded: 1
+        canOccludeOtherTiles: 0
+        overrideCollider: 0
+        colliderMode: 1
+        customColliderMesh: {fileID: 0}
+        colliderScale: {x: 1, y: 1, z: 1}
+      tileVariations:
+      - conditions: []
+        actions:
+        - actionType: 6
+          value_Mesh: {fileID: 0}
+          value_Prefab: {fileID: 0}
+          value_TileLayer: 0
+          value_ColliderMode: 0
+          value_CustomColliderMesh: {fileID: 0}
+          value_ColliderScale: {x: 1, y: 1, z: 1}
+          value_CanBeOccluded: 1
+          value_CanOccludeOtherTiles: 0
+          value_Vector3SettingType: 1
+          value_Vector3List:
+          - {x: 0, y: 0, z: -0.5}
+          value_RandomizationX: {x: 0, y: 0}
+          value_RandomizationY: {x: 0, y: 0}
+          value_RandomizationZ: {x: 0, y: 0}
+        hasMesh: 0
+        usedMesh: {fileID: 0}
+        hasPrefab: 0
+        usedPrefab: {fileID: 0}
+        hasTileLayer: 0
+        usedTileLayer: 0
+        hasCollider: 0
+        usedColliderMode: 0
+        hasColliderMesh: 0
+        usedCustomColliderMesh: {fileID: 0}
+        usedColliderScale: {x: 1, y: 1, z: 1}
+        hasOcclusionSetting: 0
+        usedCanBeOccluded: 1
+        usedCanOccludeOtherTiles: 1
+        hasMeshOffset: 1
+        shouldOverwriteMeshOffset: 1
+        hasMeshRotation: 0
+        hasMeshScale: 0
+        shouldOverwriteMeshScale: 0
+        indexOfRotationSettings: -1
+        indexOfOffsetSettings: 0
+        indexOfScaleSettings: -1
+        hasStopState: 0
+        name: New Tile State
+        isBaseFoldoutOpen: 1
+        isConditionsFoldoutOpen: 0
+        isActionsFoldoutOpen: 1
+      ignoreIfIntersecting: 0
+      compoundRules:
+      - anyRotation: 1
+        useAdvancedRules: 1
+        relationRules:
+        - neighbor: 22
+          requiredNeighborState: 1
+          checkTileLayers: 1
+          tileLayer: 17
+        - neighbor: 25
+          requiredNeighborState: 0
+          checkTileLayers: 1
+          tileLayer: 17
+        editorRuleGrid_TopLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+          tileLayerPresets: 000000000000000000000000000000000000000000000000000000000000000000000000
+        editorRuleGrid_MiddleLayer:
+          ruleStatesGrid: 000000000000000000000000000000000000000000000000000000000000000000000000
+          tileLayersGrid: ffffffffffffffffffffffff31000000ffffffff31000000ffffffff11000000ffffffff
+          tileLayerPresets: 000000000000000000000000000000000000000000000000000000000100000000000000
+        editorRuleGrid_BottomLayer:
+          ruleStatesGrid: 000000000000000000000000000000000100000000000000000000000200000000000000
+          tileLayersGrid: ffffffffffffffffffffffffffffffff11000000ffffffffffffffff11000000ffffffff
+          tileLayerPresets: 000000000000000000000000000000000100000000000000000000000100000000000000
+      isCompoundRuleFoldoutOpen: 0
+      anyRotationIsEnabledForAtLeastOneRule: 1
+      isFoldoutOpen: 0
+    ruleIndexList: 020000000000000001000000
+    useCustomAttributes: 0
+    customAttributeName_A: Custom Tile Attribute 1
+    customAttributeName_B: Custom Tile Attribute 2
+    isTileFoldoutOpen: 0
+    isRulesFoldoutOpen: 0
+  tileIndexList: 0000000001000000

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: af4e7580932061a4885359a6e5dcca73
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/Tilesets/Octotiles/Fence/prefabs/animation/Gate.controller
+  uploadId: 746653

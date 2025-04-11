@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 5041f9a70f818be4a9538d5a35b866e5
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/core/Editor/MAPGrid_ProceduralGenerationConfig_ScriptableObject_Editor.cs
+  uploadId: 746653

@@ -124,7 +124,7 @@ public class ARPGControl : MonoBehaviour //test script for stuff
             changeRate *= 0.75f;
         }
 
-        lookTarget.position = (lookTarget.position + targetCameraRefPosition)/2f;
+        lookTarget.position = (lookTarget.position*100f + targetCameraRefPosition)/101f;
         if (!isOnGround) changeRate *= 0.25f;
 
 

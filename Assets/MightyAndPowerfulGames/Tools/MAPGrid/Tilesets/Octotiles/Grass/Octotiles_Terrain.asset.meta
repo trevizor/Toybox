@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: aa03c160da65db743bf54ed89f13dbf1
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/Tilesets/Octotiles/Grass/Octotiles_Terrain.asset
+  uploadId: 746653

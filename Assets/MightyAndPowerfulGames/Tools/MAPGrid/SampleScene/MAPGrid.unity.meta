@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7d394299ba6a6984f81f7f2fdb57bb74
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/SampleScene/MAPGrid.unity
+  uploadId: 746653

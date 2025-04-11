@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4165dd4f9d3521b45a9473a01459effa
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/Tilesets/Octotiles/Fence/material/octotiles_fence_metal.mat
+  uploadId: 746653

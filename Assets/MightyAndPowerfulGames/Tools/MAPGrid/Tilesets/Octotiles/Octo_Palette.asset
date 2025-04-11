@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b907e569715e1df4786f0162d1e23c35, type: 3}
+  m_Name: Octo_Palette
+  m_EditorClassIdentifier: 
+  isFoldoutOpen: 0
+  tilesets:
+  - {fileID: 11400000, guid: aa03c160da65db743bf54ed89f13dbf1, type: 2}
+  - {fileID: 11400000, guid: dd1efcca500446344b72f50bac993770, type: 2}
+  - {fileID: 11400000, guid: 3f378f813cbe6c94c8f2f730e69b739f, type: 2}
+  serializableTilesetInteractionMatrix:
+  - list: 010000
+  - list: 000101
+  - list: 000101

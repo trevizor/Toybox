@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7a74d9d854f40eb45a9b8903aadb5325
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/core/tilelayerconfig.json
+  uploadId: 746653

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 08361644006592743ac55e0e0a0f8165
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/Tilesets/Octotiles/Fence/prefabs/Gate.prefab
+  uploadId: 746653

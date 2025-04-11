@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 421ef651bd88662438776da5fa72d774
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/core/Graphics/loadable/mat_grid_chunk.mat
+  uploadId: 746653

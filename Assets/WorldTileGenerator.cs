@@ -1,10 +1,12 @@
+using MightyAndPowerfulGames.MAPGrid;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class WorldTileGenerator : MonoBehaviour
 {
     public ARPGControl player;
-
+    public MAPGrid_Master mapGrid;
     float tileWidth = 2f;
     float tileHeight = 1f;
 
@@ -15,7 +17,7 @@ public class WorldTileGenerator : MonoBehaviour
     public WorldTile[][,] worldTiles;
 
     public WorldTile prefabWorldTile;
-
+    public List<Vector3Int> topTiles = new List<Vector3Int>();
     public Texture2D[] possibleHeightMaps;
     public List<Texture2D> possibleRoads;
     public Texture2D heightMap;
@@ -97,6 +99,8 @@ public class WorldTileGenerator : MonoBehaviour
         CalculatePlayerSpawn();
     }
 
+    
+
     public void CalculatePlayerSpawn()
     {
         Vector3Int currentCheckPos = new Vector3Int(0,0,0);
@@ -139,11 +143,11 @@ public class WorldTileGenerator : MonoBehaviour
 
         if (possibleSpawnPositions.Count > 0)
         {
-            Vector3 targetPosition = possibleSpawnPositions[Random.Range(0, possibleSpawnPositions.Count)];
+            Vector3Int targetPosition = possibleSpawnPositions[Random.Range(0, possibleSpawnPositions.Count)];
+            WorldTile spawnObj = worldTiles[targetPosition.y][targetPosition.x, targetPosition.z];
             Debug.Log("move player to position:");
             Debug.Log(targetPosition);
-            targetPosition = new Vector3((targetPosition.x) * tileWidth, (targetPosition.y+2) * tileHeight, (targetPosition.z) * tileWidth);
-            player.transform.position = targetPosition + transform.position; //maybe?
+            player.transform.position = spawnObj.transform.position + Vector3.up; //maybe?
         }
     }
 
@@ -255,15 +259,27 @@ public class WorldTileGenerator : MonoBehaviour
                 }
             }
         }
+        mapGrid.RebuildPendingChunks(false);
     }
 
+    MAPGrid_PlacedTile tile;
     public WorldTile SpawnTile(int x, int y, int z)
     {
+        WorldTile obj = new WorldTile();
         if (CheckIfSpawnable(x, y, z))
         {
-            WorldTile obj = Instantiate<WorldTile>(prefabWorldTile, this.transform);
-            obj.transform.localPosition = new Vector3(x * tileWidth, y * tileHeight, z * tileWidth);
-            if (y == 0) obj.TileType = TerrainTileType.ROAD;
+            Vector3 targetPosition = new Vector3(x * tileWidth, y * tileHeight, z * tileWidth);
+            if (y == 0) {
+                obj = Instantiate<WorldTile>(prefabWorldTile, this.transform);
+                obj.transform.localPosition = targetPosition;
+                obj.TileType = TerrainTileType.ROAD;
+            } else
+            {
+                obj.TileType = TerrainTileType.GRASS;
+            }
+
+            targetPosition += transform.position;
+            mapGrid.TryPlaceTile(targetPosition, Vector3.zero, out tile);
             return obj;
         }
         return null;
@@ -277,14 +293,51 @@ public class WorldTileGenerator : MonoBehaviour
         }
         else
         {
-            if (x == 0 || x == gridWith - 1) return true;
-            if (z == 0 || z == gridWith - 1) return true;
-            if (worldLayers[y][x - 1, z] == 0) return true;
+            /*if (x == 0 || x == gridWith - 1) return true;
+            if (z == 0 || z == gridWith - 1) return true;*/
+            if(worldLayers[y+1][x, y] == 0)
+            {
+                topTiles.Add(new Vector3Int(x, y, z));
+                return true;
+            }
+            Vector2Int curDir = new Vector2Int(x,z);
+            Vector2Int[] dirToCheck = new Vector2Int[] { new Vector2Int(0,0) };
+            dirToCheck = Globals.Instance.directions2D.Concat(dirToCheck).ToArray();
+            foreach (Vector2Int dir in dirToCheck)
+            {
+                Vector2Int checkDir = curDir + dir;
+                for (int checkY = -1; checkY <= 1; checkY++)
+                {
+                    int testY = checkY + y;
+                    checkDir.x = Mathf.Clamp(checkDir.x, 0, gridWith-1);
+                    checkDir.y = Mathf.Clamp(checkDir.y, 0, gridWith - 1);
+                    if (testY <= gridHeight && testY >= 0)
+                    {
+                        if (worldLayers[testY][checkDir.x, checkDir.y] == 0) return true;
+                    }
+                }
+            }
+
+            /* this is the old check, when we ignored diagonals 
+            if (worldLayers[y][x - 1, z - 1] == 0) return true;
             if (worldLayers[y][x + 1, z] == 0) return true;
             if (worldLayers[y][x, z - 1] == 0) return true;
             if (worldLayers[y][x, z + 1] == 0) return true;
-            if (y < gridHeight-1 && worldLayers[y + 1][x, z] == 0) return true;
-            if (y > 0 && worldLayers[y - 1][x, z] == 0) return true;
+            if (y < gridHeight - 1) {
+                if(worldLayers[y + 1][x, z] == 0) return true;
+                if (worldLayers[y + 1][x - 1, z] == 0) return true;
+                if (worldLayers[y + 1][x + 1, z] == 0) return true;
+                if (worldLayers[y + 1][x, z - 1] == 0) return true;
+                if (worldLayers[y + 1][x, z + 1] == 0) return true;
+            }
+            if (y > 0)
+            {
+                if (worldLayers[y - 1][x, z] == 0) return true;
+                if (worldLayers[y - 1][x - 1, z] == 0) return true;
+                if (worldLayers[y - 1][x + 1, z] == 0) return true;
+                if (worldLayers[y - 1][x, z - 1] == 0) return true;
+                if (worldLayers[y - 1][x, z + 1] == 0) return true;
+            }*/
         }
         
         return false;

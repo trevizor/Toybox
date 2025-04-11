@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e131f45fdefafe7489d378cddb822e62
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/core/Graphics/loadable/mat_arrow.mat
+  uploadId: 746653

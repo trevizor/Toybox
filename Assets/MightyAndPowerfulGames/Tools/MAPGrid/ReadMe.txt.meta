@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e28b93a76158b934d9563d3aa19381c0
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/MAPGrid/ReadMe.txt
+  uploadId: 746653

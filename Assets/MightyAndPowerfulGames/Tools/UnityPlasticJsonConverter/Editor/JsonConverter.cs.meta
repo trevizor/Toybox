@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 6da2ce445feb7a0489f9142dc27a71bd
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 295888
+  packageName: MAPGrid (Beta) - 3D Tilemap System
+  packageVersion: 0.7.1
+  assetPath: Assets/MightyAndPowerfulGames/Tools/UnityPlasticJsonConverter/Editor/JsonConverter.cs
+  uploadId: 746653
