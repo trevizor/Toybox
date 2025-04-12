@@ -17,11 +17,14 @@ public class WorldTileGenerator : MonoBehaviour
     public WorldTile[][,] worldTiles;
 
     public WorldTile prefabWorldTile;
+    public MAPGrid_TilemapChunk chunk;
+    public List<Vector3Int> grassTiles = new List<Vector3Int>();
     public List<Vector3Int> topTiles = new List<Vector3Int>();
     public Texture2D[] possibleHeightMaps;
     public List<Texture2D> possibleRoads;
     public Texture2D heightMap;
     public Texture2D roadMap;
+
 
     public bool[] hasExit;
     
@@ -255,9 +258,17 @@ public class WorldTileGenerator : MonoBehaviour
                 {
                     //this value should be combined by multiple terrain layers
                     worldTiles[y][x, z] = SpawnTile(x,y,z);
+                    
                 }
             }
         }
+        
+        /*chunk = mapGrid.thisTilemap.chunkMap[0, 0, 0];
+        chunk.placedTilesInChunk = grassTiles;
+        chunk.hasChanged = true;
+        mapGrid.thisTilemap.chunkMap[0, 0, 0] = chunk;
+        mapGrid.TryPlaceTile(Vector3.zero, Vector3.zero, out tile);*/
+
         mapGrid.RebuildPendingChunks(false);
     }
 
@@ -280,6 +291,7 @@ public class WorldTileGenerator : MonoBehaviour
             targetPosition += transform.position + Vector3.up * 0.5f;
             if (obj.TileType == TerrainTileType.GRASS)
             {
+                grassTiles.Add(new Vector3Int(x, y, z));
                 mapGrid.TryPlaceTile(targetPosition, Vector3.zero, out tile);
                 targetPosition -= Vector3.up * 0.75f;
                 mapGrid.TryPlaceTile(targetPosition, Vector3.zero, out tile);

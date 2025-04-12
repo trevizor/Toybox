@@ -1193,12 +1193,12 @@ MonoBehaviour:
   showGridWhenSelected: 1
   alwaysShowGrid: 0
   showGridBounds: 1
-  showChunkBoxes: 0
+  showChunkBoxes: 1
   debugShowUsedTileNames: 0
   useFillBrush: 0
   onlyEraseCurrentTileType: 0
   isErasing: 0
-  currentGridCursorPosition: {x: -54, y: 0, z: -52}
+  currentGridCursorPosition: {x: 268, y: 0, z: 806}
   paintingPositions: []
   raycastLayermaskPresets:
   - serializedVersion: 2
@@ -266342,6 +266342,21 @@ MonoBehaviour:
   player: {fileID: 565968904}
   mapGrid: {fileID: 389125954}
   prefabWorldTile: {fileID: 7082443277207451927, guid: 3dd31028cc8eb0248be6e29c6ca56ad9, type: 3}
+  chunk:
+    isFull: 0
+    indexInChunkMap: {x: 0, y: 0, z: 0}
+    indexOfSavedData: -1
+    worldPosition: {x: 0, y: 0, z: 0}
+    unscaledChunkSize: {x: 0, y: 0, z: 0}
+    cellSize: {x: 1, y: 1, z: 1}
+    serializableTileList: []
+    placedTilesInChunk: []
+    hasChanged: 1
+    chunkLayers: []
+    thisSceneObject: {fileID: 0}
+    indexOfSceneObject: -1
+    internal_PrimitiveMesh_Cube: {fileID: 0}
+  grassTiles: []
   topTiles: []
   possibleHeightMaps:
   - {fileID: 2800000, guid: 3e08689745e3d7047b1158938f1a5da1, type: 3}
@@ -266370,6 +266385,9 @@ MonoBehaviour:
   heightMap: {fileID: 2800000, guid: 9fd057631c8a59540b2d20797c86a23b, type: 3}
   roadMap: {fileID: 2800000, guid: d92f3f3c7800cd54d98c81ad7361f05a, type: 3}
   hasExit: 
+  references:
+    version: 2
+    RefIds: []
 --- !u!4 &2137305105
 Transform:
   m_ObjectHideFlags: 0
