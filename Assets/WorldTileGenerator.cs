@@ -247,7 +247,6 @@ public class WorldTileGenerator : MonoBehaviour
             }
         }
 
-
         for (int y = 0; y < gridHeight; y++)
         {
             for (int x = 0; x < gridWith; x++)
@@ -269,17 +268,25 @@ public class WorldTileGenerator : MonoBehaviour
         if (CheckIfSpawnable(x, y, z))
         {
             Vector3 targetPosition = new Vector3(x * tileWidth, y * tileHeight, z * tileWidth);
-            if (y == 0) {
+            if (y == 0 && worldLayers[1][x, z] == 0 && worldLayers[2][x, z] == 0) { //double check because for roads the rules are different
                 obj = Instantiate<WorldTile>(prefabWorldTile, this.transform);
                 obj.transform.localPosition = targetPosition;
                 obj.TileType = TerrainTileType.ROAD;
+                return obj;
             } else
             {
                 obj.TileType = TerrainTileType.GRASS;
             }
-
-            targetPosition += transform.position;
-            mapGrid.TryPlaceTile(targetPosition, Vector3.zero, out tile);
+            targetPosition += transform.position + Vector3.up * 0.5f;
+            if (obj.TileType == TerrainTileType.GRASS)
+            {
+                mapGrid.TryPlaceTile(targetPosition, Vector3.zero, out tile);
+                targetPosition -= Vector3.up * 0.75f;
+                mapGrid.TryPlaceTile(targetPosition, Vector3.zero, out tile);
+                targetPosition -= Vector3.up * 0.25f;
+                mapGrid.TryPlaceTile(targetPosition, Vector3.zero, out tile);
+            }
+            
             return obj;
         }
         return null;
@@ -293,36 +300,43 @@ public class WorldTileGenerator : MonoBehaviour
         }
         else
         {
-            /*if (x == 0 || x == gridWith - 1) return true;
-            if (z == 0 || z == gridWith - 1) return true;*/
+            
             if(worldLayers[y+1][x, y] == 0)
             {
                 topTiles.Add(new Vector3Int(x, y, z));
                 return true;
             }
+            if (x == 0 || x == gridWith - 1) return true;
+            if (z == 0 || z == gridWith - 1) return true;
+            
+
             Vector2Int curDir = new Vector2Int(x,z);
             Vector2Int[] dirToCheck = new Vector2Int[] { new Vector2Int(0,0) };
             dirToCheck = Globals.Instance.directions2D.Concat(dirToCheck).ToArray();
             foreach (Vector2Int dir in dirToCheck)
             {
                 Vector2Int checkDir = curDir + dir;
-                for (int checkY = -1; checkY <= 1; checkY++)
-                {
-                    int testY = checkY + y;
+                //for (int checkY = -1; checkY <= 1; checkY++)
+                //for (int checkY = 0; checkY <= 1; checkY++)
+                //{
+                    int testY = y;
                     checkDir.x = Mathf.Clamp(checkDir.x, 0, gridWith-1);
                     checkDir.y = Mathf.Clamp(checkDir.y, 0, gridWith - 1);
                     if (testY <= gridHeight && testY >= 0)
                     {
                         if (worldLayers[testY][checkDir.x, checkDir.y] == 0) return true;
                     }
-                }
+                //}
             }
+            
 
-            /* this is the old check, when we ignored diagonals 
+            /*
             if (worldLayers[y][x - 1, z - 1] == 0) return true;
             if (worldLayers[y][x + 1, z] == 0) return true;
             if (worldLayers[y][x, z - 1] == 0) return true;
             if (worldLayers[y][x, z + 1] == 0) return true;
+            */
+
             if (y < gridHeight - 1) {
                 if(worldLayers[y + 1][x, z] == 0) return true;
                 if (worldLayers[y + 1][x - 1, z] == 0) return true;
@@ -337,7 +351,7 @@ public class WorldTileGenerator : MonoBehaviour
                 if (worldLayers[y - 1][x + 1, z] == 0) return true;
                 if (worldLayers[y - 1][x, z - 1] == 0) return true;
                 if (worldLayers[y - 1][x, z + 1] == 0) return true;
-            }*/
+            }
         }
         
         return false;

@@ -17,6 +17,10 @@ public class ARPGControl : MonoBehaviour //test script for stuff
     {
         if(!mainCamera) mainCamera = Camera.main;
         mainCamera.transform.position = CameraTargetPosition.position;
+        RenderSettings.fogStartDistance = -1f;
+        RenderSettings.fogEndDistance = mainCamera.farClipPlane - mainCamera.nearClipPlane;
+        RenderSettings.fogColor = mainCamera.backgroundColor;
+        RenderSettings.fogMode = FogMode.Linear;
         rBody = GetComponent<Rigidbody>();
     }
 

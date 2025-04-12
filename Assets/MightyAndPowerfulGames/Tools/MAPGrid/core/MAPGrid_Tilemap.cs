@@ -189,6 +189,7 @@ namespace MightyAndPowerfulGames
 
                 if (tileLayerMaskPasses)
                 {
+                    rebuildChunk = false; //only builds when forced
                     return ForcePlaceTile(worldPosition, customRotation, tilemapTransform, indexOfTileset, indexOfTileInTileset, customAttributes, theTilePalette, out theTile, solveTilesRules, rebuildChunk);
                 }
 
