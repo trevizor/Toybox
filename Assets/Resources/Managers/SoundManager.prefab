@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2256487704617906570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1251970843155942606}
+  - component: {fileID: 2666941301347680496}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1251970843155942606
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2256487704617906570}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.713554, y: -25.834444, z: 2.7017782}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2666941301347680496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2256487704617906570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bdcf79fc58f30c49b7a21cb831fef56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AmbientModifier: 0.3
+  currentFootStepType: 0
+  SFXSources: []
+  BGMSources: []
+  clickSFX:
+  - {fileID: 8300000, guid: 0a9b5b72c712ead4cb4034e3037eecee, type: 3}
+  confirmSFX: {fileID: 8300000, guid: 0a9b5b72c712ead4cb4034e3037eecee, type: 3}
+  cancelSFX: {fileID: 0}
+  UIEnableSFX: {fileID: 8300000, guid: f7629f0cd0bc1de408a05cb682103814, type: 3}
+  UIGoodSFX: {fileID: 8300000, guid: f7629f0cd0bc1de408a05cb682103814, type: 3}
+  UIBadSFX: {fileID: 8300000, guid: f7629f0cd0bc1de408a05cb682103814, type: 3}
+  UINeutralSFX: {fileID: 8300000, guid: 8fb8b9770e710054986e6316c431c39a, type: 3}
+  dialogSFX: []
+  footsteps: []
+  groundFootsteps:
+  - {fileID: 8300000, guid: f4711accd15c3d94ebd63d090686ffe7, type: 3}
+  - {fileID: 8300000, guid: 9702e67290c518441a4ea0069ccdbadc, type: 3}
+  - {fileID: 8300000, guid: f4711accd15c3d94ebd63d090686ffe7, type: 3}
+  - {fileID: 8300000, guid: 6fa876c3e81c48048add37318ed721d4, type: 3}
+  - {fileID: 8300000, guid: 9702e67290c518441a4ea0069ccdbadc, type: 3}
+  - {fileID: 8300000, guid: beb52b540f8757d42a9810d66e1da5a3, type: 3}
+  - {fileID: 8300000, guid: eb12e07ac99ed6a42b9ac4bb685afcf4, type: 3}
+  - {fileID: 8300000, guid: 2c261d8637f731442a49a1ad95c61411, type: 3}
+  - {fileID: 8300000, guid: 5cfb7aedff94fc64cbf93d7eb3da0999, type: 3}
+  - {fileID: 8300000, guid: d9b223e99da8bcc488a1da38e23f83f9, type: 3}
+  metalfootsteps:
+  - {fileID: 8300000, guid: 4448214ea7d4c9240aab55b630930ba1, type: 3}
+  - {fileID: 8300000, guid: a0292ea560de7834aa31f51b509a7997, type: 3}
+  - {fileID: 8300000, guid: ba3f1d405b48b0e4e9ff150477654971, type: 3}
+  - {fileID: 8300000, guid: 355b442fa1c3a5340ab91626b76fccbf, type: 3}
+  - {fileID: 8300000, guid: 812e8fae9227cc74498c1486ef2fda13, type: 3}
+  - {fileID: 8300000, guid: 64642c2775ab7e54291a06b136611b3d, type: 3}
+  - {fileID: 8300000, guid: 6f3697bd1fe71ac42a8f27d4270f6e66, type: 3}
+  - {fileID: 8300000, guid: 3935901f0531c0f4f95753865c3046d2, type: 3}
+  - {fileID: 8300000, guid: 94d7dffc642f0a545bcf4c3046d44a6a, type: 3}
+  dirtFootsteps:
+  - {fileID: 8300000, guid: 57eb72ddd8077b9428922a228c601a03, type: 3}
+  - {fileID: 8300000, guid: c4896ce0d3969fb4da2019bea2f7153b, type: 3}
+  - {fileID: 8300000, guid: 3828d6903be360a4785bdf9db97cc9a6, type: 3}
+  - {fileID: 8300000, guid: b7e2ffea2a2393a40811a256a9a8b23d, type: 3}
+  - {fileID: 8300000, guid: 235160b09d402e349bc51cbd47c466f4, type: 3}
+  - {fileID: 8300000, guid: 6b14982a6158427488f168480f266b7e, type: 3}
+  - {fileID: 8300000, guid: f791fd7a977ef3f49ac2d87343c2d24a, type: 3}
+  - {fileID: 8300000, guid: f62bc6eba9ebe41488a8c3eb62256f9c, type: 3}
+  waterfootsteps:
+  - {fileID: 8300000, guid: 5dc3e4cd97ea0e1458595be8b69cf954, type: 3}
+  - {fileID: 8300000, guid: bbdd13585c751d54bb345d63df0cc273, type: 3}
+  - {fileID: 8300000, guid: 40e7a2ae47b906048828ebf5be5ae8d7, type: 3}
+  - {fileID: 8300000, guid: 42423a557af09454db4637b4e0861297, type: 3}
+  - {fileID: 8300000, guid: dba4ad573c8cae9489e3ad09332f72d3, type: 3}
+  - {fileID: 8300000, guid: 9d137038e3337074cb552438b5e80899, type: 3}
+  underwaterfootsteps:
+  - {fileID: 8300000, guid: 3419bbe811f123d4cbf4aaeda93f751b, type: 3}
+  - {fileID: 8300000, guid: a63c1598d12a3e44bb8f7619a8c46476, type: 3}
+  - {fileID: 8300000, guid: d0e9efb3dd7b0c64297af2ff75af1aa3, type: 3}
+  - {fileID: 8300000, guid: c8925062bccf2f4458e4567c477686a6, type: 3}
+  - {fileID: 8300000, guid: 0ab4eb5ad428ecf4bb3f4fde712253fa, type: 3}
+  - {fileID: 8300000, guid: 75dd49e78d99a8e4099cb13de0df67b8, type: 3}
+  clothMovement:
+  - {fileID: 8300000, guid: 2aa24a24d0eca2840b5fd6a312e68933, type: 3}
+  - {fileID: 8300000, guid: 5618fd2adc2b0f945868e44bb0a65eae, type: 3}
+  - {fileID: 8300000, guid: 37c37a1358a5d8e4ab8678bba52d5e5b, type: 3}
+  - {fileID: 8300000, guid: 9b66de35d70f2ab4d830a3a5aa40d2fc, type: 3}
+  - {fileID: 8300000, guid: 01d848664f3ef0c41ba612ba14281d5e, type: 3}
+  - {fileID: 8300000, guid: c373c7e026fb00348b6517760ca93670, type: 3}
+  - {fileID: 8300000, guid: 1b9a284e0e1ccf64ebaa97541c0f573d, type: 3}
+  - {fileID: 8300000, guid: 736d1014ceaf47043b5dfbd89bf2eeae, type: 3}
+  SFX: []
+  DoorInteraction: []
+  creatureDamage: {fileID: 8300000, guid: f7629f0cd0bc1de408a05cb682103814, type: 3}
+  lightDamage: {fileID: 8300000, guid: f7629f0cd0bc1de408a05cb682103814, type: 3}
+  heavyDamage: {fileID: 8300000, guid: f7629f0cd0bc1de408a05cb682103814, type: 3}
+  Ambient: []
+  SoundTrack: []
+  PlanetSoundTrack: []
+  currentTrack: {fileID: 0}
+  sfxGo: []
+  sfxGoOnHold: []
+  ambient_rain: {fileID: 0}
+  isPlayingOST: 0
+  minTimeBetweenOST: 15
+  maxTimeBetweenOST: 60
+  introOSTSource: {fileID: 0}
+  mainOSTSource: {fileID: 0}
+  extraOSTSource: {fileID: 0}
+  actionOSTSource: {fileID: 0}
+  outroOSTSource: {fileID: 0}
+  currentPlayingOSTName: 
+  lastPlayedOSTName: 
+  cancelVolumeChange: 0
+  jumpSound: {fileID: 0}
+  groundHitSound: {fileID: 0}

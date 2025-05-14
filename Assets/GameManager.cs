@@ -32,8 +32,8 @@ public class GameManager : MonoBehaviour
     public Texture2D currentWorldMap;
     public bool isPaused = false;
     public int randomDialogTriggered = 0;
-
-
+    public PlayerManager player;
+    public DialogManager dialogManager;
     public WorldBiomeType[,] currentWorldBiomes;
     public WorldTileType[,] currentWorldStructures;
 

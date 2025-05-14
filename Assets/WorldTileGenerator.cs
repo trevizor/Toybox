@@ -7,6 +7,7 @@ public class WorldTileGenerator : MonoBehaviour
 {
     public ARPGControl player;
     public MAPGrid_Master mapGrid;
+    public Terrain terrain;
     float tileWidth = 2f;
     float tileHeight = 1f;
 
@@ -24,6 +25,7 @@ public class WorldTileGenerator : MonoBehaviour
     public List<Texture2D> possibleRoads;
     public Texture2D heightMap;
     public Texture2D roadMap;
+    
 
 
     public bool[] hasExit;
@@ -98,11 +100,25 @@ public class WorldTileGenerator : MonoBehaviour
         }
         
         transform.position = new Vector3(-(tileWidth * gridWith)/2f, 0f, -(tileWidth* gridWith)/ 2f);
-        Generate();
+        GenerateTerrain();
+        //GenerateTiles();
         CalculatePlayerSpawn();
     }
 
-    
+    public void GenerateTerrain()
+    {
+        int terrainWidth = heightMap.width;
+        float[,] heights = new float[terrainWidth, terrainWidth];
+        for (int x = 0; x<terrainWidth; x++)
+        {
+            for (int y = 0; y<terrainWidth; y++)
+            {
+                heights[x,y] = heightMap.GetPixel(x,y).grayscale;
+            }
+        }
+        terrain.terrainData.SetHeights(0,0, heights);
+        
+    }
 
     public void CalculatePlayerSpawn()
     {
@@ -218,7 +234,9 @@ public class WorldTileGenerator : MonoBehaviour
         heightMap = newTexture;
     }
 
-    void Generate()
+
+
+    void GenerateTiles()
     {
         //creating empty arrays
         worldLayers = new int[gridHeight][,];
