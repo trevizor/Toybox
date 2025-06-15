@@ -19,6 +19,12 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene("ARPGDemo");
     }
 
+    public void LoadShaderTestLevel()
+    {
+        SceneManager.LoadScene("shaderDemo");
+    }
+
+
     public void QuitGame()
     {
         Application.Quit();

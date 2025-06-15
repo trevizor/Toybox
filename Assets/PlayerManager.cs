@@ -455,22 +455,20 @@ public class PlayerManager : MonoBehaviour
                 }
                 
                 if (wasInteracting) return;
-                if (!dialogManager.hasDialog && !dialogInterface.isOnDialogStartDelay)
+                if (control.GetButtonDown("Interact") || control.GetButtonDown("AltInteract"))
                 {
-                    if (control.GetButtonDown("Interact") || control.GetButtonDown("AltInteract"))
+                    Interact(false);
+                }
+                else
+                {
+                    if (!currentEquipment)
                     {
-                        Interact(false);
-                    } else
-                    {
-                        if (!currentEquipment)
+                        if (control.GetButtonDown("AltInteract"))
                         {
-                            if (control.GetButtonDown("AltInteract"))
-                            {
-                                Interact(false);
-                            }
+                            Interact(false);
                         }
-                        
                     }
+
                 }
 
                 if (control.GetButtonDown("Screenshot")) {
@@ -817,7 +815,7 @@ public class PlayerManager : MonoBehaviour
     int rockLayer;
     public void Interact (bool visualcheckonly = false, bool alternateUse = false)
     {
-        if (!isInteracting && currentHoldObject == null && !dialogManager.hasDialog)
+        if (!isInteracting && currentHoldObject == null)
         {
             RaycastHit hit;
             LayerMask mask = ~LayerMask.GetMask("PlayerBody", "Equipment", "UI", "Obstacle", "Clouds", "Water");
