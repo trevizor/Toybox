@@ -64,6 +64,13 @@ public class SideScrollerPlayer : MonoBehaviour
         {
             if (isOnGround || wasOnGround || currentState == PlayerState.GRABBED) Jump();
         }
+        if (!isOnGround)
+        {
+            if (currentState != PlayerState.GRABBED && player.GetButtonUp("Jump"))
+            {
+                CancelJump();
+            }
+        }
     }
 
     bool ShouldGrab()
@@ -90,6 +97,18 @@ public class SideScrollerPlayer : MonoBehaviour
         wasOnGround = false;
         rBody.linearVelocity = targetSpeed;
     }
+
+    void CancelJump()
+    {
+        if (rBody.linearVelocity.y > 0f)
+        {
+            targetSpeed = rBody.linearVelocity;
+            targetSpeed.y *= 0.5f;
+            rBody.linearVelocity = targetSpeed;
+            previousSpeed = targetSpeed;
+        }
+    }
+
     Vector3[] groundChecks;
     Vector3 targetRotation;
     Vector3 targetSpeed;
@@ -104,18 +123,13 @@ public class SideScrollerPlayer : MonoBehaviour
     void ForceSlowFall()
     {
         targetSpeed = rBody.linearVelocity;
-        targetSpeed.y = jumpSpeed * 0.1f;
+        targetSpeed.y = jumpSpeed * -0.05f;
         rBody.linearVelocity = targetSpeed;
         previousSpeed = rBody.linearVelocity;
     }
 
     public bool GetGrounded()
     {
-        if (rBody.linearVelocity.y == 0f)
-        {
-            ForceSlowFall();
-            return true;
-        }
         RaycastHit hit;
         foreach (Vector3 check in groundChecks)
         {
@@ -123,6 +137,11 @@ public class SideScrollerPlayer : MonoBehaviour
             {
                 return true;
             }
+        }
+        if (rBody.linearVelocity.y == 0f)
+        {
+            ForceSlowFall();
+            return true;
         }
         return false;
     }
