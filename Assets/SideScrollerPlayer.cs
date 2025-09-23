@@ -1,6 +1,12 @@
 using Rewired;
 using UnityEngine;
 
+public enum PlayerState
+{
+    DEFAULT,
+    GRABBED
+}
+
 public class SideScrollerPlayer : MonoBehaviour
 {
     public BoxCollider boxCollider;
@@ -12,14 +18,18 @@ public class SideScrollerPlayer : MonoBehaviour
     public float fallSpeed = -6f;
     public Camera mainCamera;
     private Player player;
-    
+    public float horizontalDirection = 1f;
+    float grabDistanceCheck = 0f;
+    float grabCheckHeightDiff = 0f;
     public Transform lookTarget;
     public Transform CameraPivot;
     public Transform CameraTargetPosition;
     Vector3 previousSpeed = Vector3.zero;
     float groundCheckDistance = 0.1f;
+    public PlayerState currentState = PlayerState.DEFAULT;
     void Start()
     {
+        wasOnGround = true;
         layerMask = LayerMask.GetMask("Ground", "Default");
         rBody = GetComponent<Rigidbody>();
         if (!rBody) rBody = gameObject.AddComponent<Rigidbody>();
@@ -27,8 +37,11 @@ public class SideScrollerPlayer : MonoBehaviour
         rBody.useGravity = false;
         groundChecks = new Vector3[3];
         groundChecks[0] = new Vector3(0f, -groundCheckDistance*0.25f, 0f);
-        groundChecks[1] = new Vector3(-boxCollider.size.x * 0.5f + 0.01f, groundCheckDistance * 0.25f, 0f);
-        groundChecks[2] = new Vector3(boxCollider.size.x * 0.5f - 0.01f, groundCheckDistance * 0.25f, 0f);
+        groundChecks[1] = new Vector3(-boxCollider.size.x * 0.5f + 0.001f, groundCheckDistance * 0.25f, 0f);
+        groundChecks[2] = new Vector3(boxCollider.size.x * 0.5f - 0.001f, groundCheckDistance * 0.25f, 0f);
+        grabDistanceCheck = boxCollider.size.x + 0.05f;
+        grabCheckHeightDiff = boxCollider.size.y - 0.1f;
+        rBody.linearVelocity = Vector3.down * jumpSpeed;
     }
 
     private void Awake()
@@ -49,14 +62,28 @@ public class SideScrollerPlayer : MonoBehaviour
         isHoldingJump = player.GetButton("Jump");
         if (player.GetButtonDown("Jump"))
         {
-            if (isOnGround || wasOnGround) Jump();
+            if (isOnGround || wasOnGround || currentState == PlayerState.GRABBED) Jump();
         }
     }
 
+    bool ShouldGrab()
+    {
+        if (rBody.linearVelocity.y > 0f) return false;
+        Vector3 grabCheck = transform.position;
+        grabCheck.x += grabDistanceCheck * horizontalDirection;
+        grabCheck.y += grabCheckHeightDiff;
+        Debug.DrawRay(grabCheck, Vector3.down * groundCheckDistance, Color.blue, 1f);
+        if (Physics.Raycast(grabCheck, Vector3.down, groundCheckDistance, layerMask, QueryTriggerInteraction.Ignore))
+        {
+            return true;
+        }
+        return false;
+    }
 
     void Jump()
     {
-        Vector3 targetSpeed = rBody.linearVelocity;
+        currentState = PlayerState.DEFAULT;
+        targetSpeed = rBody.linearVelocity;
         targetSpeed.y = jumpSpeed;
         previousSpeed.y = jumpSpeed;
         isOnGround = false;
@@ -74,30 +101,41 @@ public class SideScrollerPlayer : MonoBehaviour
     public bool wasOnGround = false;
     int layerMask;
 
+    void ForceSlowFall()
+    {
+        targetSpeed = rBody.linearVelocity;
+        targetSpeed.y = jumpSpeed * 0.1f;
+        rBody.linearVelocity = targetSpeed;
+        previousSpeed = rBody.linearVelocity;
+    }
+
     public bool GetGrounded()
     {
+        if (rBody.linearVelocity.y == 0f)
+        {
+            ForceSlowFall();
+            return true;
+        }
+        RaycastHit hit;
         foreach (Vector3 check in groundChecks)
         {
-            if (Physics.Raycast(transform.position + check, Vector3.down, groundCheckDistance, layerMask, QueryTriggerInteraction.Ignore))
+            if (Physics.Raycast(transform.position + check, Vector3.down, out hit, groundCheckDistance, layerMask, QueryTriggerInteraction.Ignore))
             {
                 return true;
             }
         }
-        
         return false;
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        rBody.linearVelocity = (previousSpeed + rBody.linearVelocity) / 2f;
-        previousSpeed = rBody.linearVelocity;
+        rBody.linearVelocity = previousSpeed;
     }
 
-    
-    private void FixedUpdate()
+    void MovementCalc()
     {
-        rBody.linearVelocity = (rBody.linearVelocity + previousSpeed) / 2f;
-        Vector3 targetSpeed = Vector3.zero;
+        isGrabbed = false;
+        targetSpeed = Vector3.zero;
         float controlAmount = groundControlAmount;
         isOnGround = GetGrounded();
         targetSpeed.y = rBody.linearVelocity.y;
@@ -108,11 +146,61 @@ public class SideScrollerPlayer : MonoBehaviour
             targetSpeed.y = fallSpeed;
         }
 
-        if(Mathf.Abs(horizontal) > 0.1f){
+        if (Mathf.Abs(horizontal) > 0.1f)
+        {
             targetSpeed.x = horizontal * walkSpeed;
+            horizontalDirection = 1f;
+            if (horizontal < 0f) horizontalDirection = -1f;
+            if (!isOnGround)
+            {
+                if (ShouldGrab())
+                {
+                    isGrabbed = true;
+                    currentState = PlayerState.GRABBED;
+                }
+            }
         }
-        rBody.linearVelocity = Vector3.MoveTowards(rBody.linearVelocity, targetSpeed, controlAmount);
+        targetSpeed = Vector3.MoveTowards(rBody.linearVelocity, targetSpeed, controlAmount);
+        if (isGrabbed)
+        {
+            Vector3 actualSpeed = rBody.linearVelocity;
+            actualSpeed.y = 0f;
+            rBody.linearVelocity = actualSpeed;
+        }
+        rBody.linearVelocity = targetSpeed;
         previousSpeed = rBody.linearVelocity;
         wasOnGround = isOnGround;
     }
+
+    void GrabbedCalc()
+    {
+        targetSpeed = rBody.linearVelocity;
+        targetSpeed.y = 0f;
+        if (Mathf.Abs(horizontal) > 0.5f) {
+            if(Mathf.Sign(horizontal) != Mathf.Sign(horizontalDirection))
+            {
+                isGrabbed = false;
+                targetSpeed.x = horizontal * walkSpeed;
+                targetSpeed.y = fallSpeed * 0.25f;
+                previousSpeed = targetSpeed;
+                currentState = PlayerState.DEFAULT;
+            }
+        }
+        rBody.linearVelocity = targetSpeed;
+    }
+    
+    private void FixedUpdate()
+    {
+        switch (currentState)
+        {
+            case PlayerState.GRABBED:
+                GrabbedCalc();
+                break;
+            default:
+                MovementCalc();
+                break;
+        }
+    }
+
+    bool isGrabbed = false;
 }
