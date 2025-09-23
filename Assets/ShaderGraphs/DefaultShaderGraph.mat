@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _Base:
-        m_Texture: {fileID: 2800000, guid: 3a3608546123d074a9dc0034e1ca94a6, type: 3}
+        m_Texture: {fileID: 2800000, guid: c3e8f80ac38911541915e5eff79cfebc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
@@ -122,7 +122,7 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _ShadowMult: {r: 0.5568628, g: 0.19215684, b: 0.33618698, a: 0}
+    - _ShadowMult: {r: 0.5568628, g: 0.19215684, b: 0.40398625, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
