@@ -64,12 +64,9 @@ public class SideScrollerPlayer : MonoBehaviour
         {
             if (isOnGround || wasOnGround || currentState == PlayerState.GRABBED) Jump();
         }
-        if (!isOnGround)
+        if (currentState != PlayerState.GRABBED && player.GetButtonUp("Jump"))
         {
-            if (currentState != PlayerState.GRABBED && player.GetButtonUp("Jump"))
-            {
-                CancelJump();
-            }
+            CancelJump();
         }
     }
 
@@ -135,6 +132,12 @@ public class SideScrollerPlayer : MonoBehaviour
         {
             if (Physics.Raycast(transform.position + check, Vector3.down, out hit, groundCheckDistance, layerMask, QueryTriggerInteraction.Ignore))
             {
+                if (transform.position.y < hit.point.y)
+                {
+                    Vector3 targetPos = transform.position;
+                    targetPos.y = hit.point.y;
+                    transform.position = targetPos;
+                }
                 return true;
             }
         }

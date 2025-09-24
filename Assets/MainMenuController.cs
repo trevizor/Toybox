@@ -24,6 +24,10 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene("shaderDemo");
     }
 
+    public void LoadSidescrollerLevel()
+    {
+        SceneManager.LoadScene("sidescroller");
+    }
 
     public void QuitGame()
     {

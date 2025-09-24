@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/shaderDemo.unity
     guid: f9d9d4a3e3fa4f448b278fda531da035
+  - enabled: 1
+    path: Assets/Scenes/sidescroller.unity
+    guid: 6c1383841fa6c904cbfa30a6b4ceba4d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
