@@ -13,6 +13,7 @@ public class SideScrollerPlayer : MonoBehaviour
     public Rigidbody rBody;
     public float walkSpeed = 4f;
     public float runSpeed = 5f;
+    public float gravityChangeAmount = 0.3f;
     public float groundControlAmount = 0.4f;
     public float airControlAmount = 0.3f;
     public float fallSpeed = -6f;
@@ -25,7 +26,7 @@ public class SideScrollerPlayer : MonoBehaviour
     public Transform CameraPivot;
     public Transform CameraTargetPosition;
     Vector3 previousSpeed = Vector3.zero;
-    float groundCheckDistance = 0.1f;
+    public float groundCheckDistance = 0.05f;
     public PlayerState currentState = PlayerState.DEFAULT;
     void Start()
     {
@@ -156,6 +157,7 @@ public class SideScrollerPlayer : MonoBehaviour
 
     void MovementCalc()
     {
+        Vector3 currentSpeed = rBody.linearVelocity;
         isGrabbed = false;
         targetSpeed = Vector3.zero;
         float controlAmount = groundControlAmount;
@@ -182,12 +184,12 @@ public class SideScrollerPlayer : MonoBehaviour
                 }
             }
         }
-        targetSpeed = Vector3.MoveTowards(rBody.linearVelocity, targetSpeed, controlAmount);
+        targetSpeed.y = Mathf.MoveTowards(currentSpeed.y, targetSpeed.y, gravityChangeAmount);
+        targetSpeed.x = Mathf.MoveTowards(currentSpeed.x, targetSpeed.x, controlAmount * 0.5f);
         if (isGrabbed)
         {
-            Vector3 actualSpeed = rBody.linearVelocity;
-            actualSpeed.y = 0f;
-            rBody.linearVelocity = actualSpeed;
+            targetSpeed = rBody.linearVelocity;
+            targetSpeed.y = 0f;
         }
         rBody.linearVelocity = targetSpeed;
         previousSpeed = rBody.linearVelocity;
